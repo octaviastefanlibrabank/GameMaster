@@ -1,0 +1,181 @@
+2026-07-20 11:40:47 | INFO     | conversation_context | Tokeni System Prompt: 4554
+2026-07-20 11:41:09 | INFO     | conversation_context | Tokeni System Prompt: 4554
+2026-07-20 11:41:09 | INFO     | session_manager | Sesiune încărcată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_7d31d0f8-1ee9-470a-89a2-2daaa491ebdf.json | mesaje de context restaurate: 16 | mesaje vizibile restaurate: 8
+2026-07-20 11:42:49 | INFO     | conversation_context | Tokeni System Prompt: 4554
+2026-07-20 11:42:49 | INFO     | session_manager | Sesiune încărcată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_7d31d0f8-1ee9-470a-89a2-2daaa491ebdf.json | mesaje de context restaurate: 16 | mesaje vizibile restaurate: 8
+2026-07-20 11:42:49 | INFO     | __main__ | Server pornit la http://localhost:8000
+2026-07-20 11:42:49 | INFO     | __main__ | Fișier sesiune: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_7d31d0f8-1ee9-470a-89a2-2daaa491ebdf.json
+2026-07-20 11:42:58 | INFO     | session_manager | Sesiune salvată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_7d31d0f8-1ee9-470a-89a2-2daaa491ebdf.json
+2026-07-20 11:42:58 | INFO     | conversation_context | Tokeni System Prompt: 4554
+2026-07-20 11:42:58 | INFO     | session_manager | Sesiune salvată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_8e7abc4b-f1b3-4735-b3c7-a419b10d111c.json
+2026-07-20 11:43:15 | INFO     | agent | Chunk-uri găsite inițial: 0 | injectate: 0 | tokeni folosiți: 0
+2026-07-20 11:43:15 | INFO     | agent | FALLBACK RETRIEVAL ACTIVAT: Nu există chunk-uri suficient de relevante.
+2026-07-20 11:43:21 | INFO     | agent | Total input tokens: 5366 | output tokens: 27 | cost estimat: 0.011002
+2026-07-20 11:43:21 | INFO     | session_manager | Sesiune salvată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_8e7abc4b-f1b3-4735-b3c7-a419b10d111c.json
+2026-07-20 11:44:23 | INFO     | agent | Chunk-uri găsite inițial: 0 | injectate: 0 | tokeni folosiți: 0
+2026-07-20 11:44:23 | INFO     | agent | FALLBACK RETRIEVAL ACTIVAT: Nu există chunk-uri suficient de relevante.
+2026-07-20 11:44:26 | INFO     | agent | TOOL APELAT: game_guide_lookup cu argumentele: {'request_type': 'how_to_play', 'game_name': 'Metin2'}
+2026-07-20 11:44:27 | INFO     | agent | REZULTAT TOOL 'game_guide_lookup': {'found': True, 'game_name': 'Metin2', 'request_type': 'how_to_play', 'source_title': 'Metin2', 'source_url': 'https://en.wikipedia.org/wiki/Metin2', 'source_text': 'Metin2 is a massively multiplayer online role-playing game (MMORPG) developed by Ymir Entertainment and first released in South Korea in 2004. The game is published in Europe and other regions by Gameforge. It is known for its action-oriented combat system, open-world player interaction, and long-term live service support.\nSince its release, Metin2 has maintained an active international player base and continues to receive regular updates, expansions, and seasonal in-game events.', 'answer_guidance': "Answer in the user's language. Explain clearly how the game is played. Start with the main objective, then explain the players or teams, the controlled character, basic progression and how the game is won. Keep the answer concise and beginner-friendly. Use only source-supported information. Do not mention internal tool names. Mention the Wikipedia source once at the end."}
+2026-07-20 11:44:43 | INFO     | agent | Total input tokens: 16552 | output tokens: 455 | cost estimat: 0.037654
+2026-07-20 11:44:43 | INFO     | session_manager | Sesiune salvată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_8e7abc4b-f1b3-4735-b3c7-a419b10d111c.json
+2026-07-20 12:38:37 | INFO     | conversation_context | Tokeni System Prompt: 4554
+2026-07-20 12:38:39 | INFO     | conversation_context | Tokeni System Prompt: 4554
+2026-07-20 12:38:39 | INFO     | session_manager | Sesiune încărcată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_8e7abc4b-f1b3-4735-b3c7-a419b10d111c.json | mesaje de context restaurate: 6 | mesaje vizibile restaurate: 4
+2026-07-20 13:01:19 | INFO     | conversation_context | Tokeni System Prompt: 4554
+2026-07-20 13:01:19 | INFO     | session_manager | Sesiune salvată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_32f1369f-b81a-4ca2-b01e-e89b4b959a28.json
+2026-07-20 13:05:18 | INFO     | conversation_context | Tokeni System Prompt: 4554
+2026-07-20 13:05:18 | INFO     | session_manager | Sesiune încărcată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_8e7abc4b-f1b3-4735-b3c7-a419b10d111c.json | mesaje de context restaurate: 6 | mesaje vizibile restaurate: 4
+2026-07-20 13:05:18 | INFO     | __main__ | Server pornit la http://localhost:8000
+2026-07-20 13:05:18 | INFO     | __main__ | Fișier sesiune: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_8e7abc4b-f1b3-4735-b3c7-a419b10d111c.json
+2026-07-20 13:13:58 | INFO     | conversation_context | Tokeni System Prompt: 4554
+2026-07-20 13:13:58 | INFO     | session_manager | Sesiune încărcată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_8e7abc4b-f1b3-4735-b3c7-a419b10d111c.json | mesaje de context restaurate: 6 | mesaje vizibile restaurate: 4
+2026-07-20 13:15:05 | INFO     | conversation_context | Tokeni System Prompt: 4554
+2026-07-20 13:15:05 | INFO     | session_manager | Sesiune încărcată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_8e7abc4b-f1b3-4735-b3c7-a419b10d111c.json | mesaje de context restaurate: 6 | mesaje vizibile restaurate: 4
+2026-07-20 13:15:28 | INFO     | conversation_context | Tokeni System Prompt: 4554
+2026-07-20 13:15:28 | INFO     | session_manager | Sesiune încărcată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_8e7abc4b-f1b3-4735-b3c7-a419b10d111c.json | mesaje de context restaurate: 6 | mesaje vizibile restaurate: 4
+2026-07-20 13:15:28 | INFO     | __main__ | Server pornit la http://localhost:8000
+2026-07-20 13:15:28 | INFO     | __main__ | Fișier sesiune: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_8e7abc4b-f1b3-4735-b3c7-a419b10d111c.json
+2026-07-20 13:17:48 | INFO     | conversation_context | Tokeni System Prompt: 4554
+2026-07-20 13:17:48 | INFO     | session_manager | Sesiune încărcată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_8e7abc4b-f1b3-4735-b3c7-a419b10d111c.json | mesaje de context restaurate: 6 | mesaje vizibile restaurate: 4
+2026-07-20 13:17:48 | INFO     | __main__ | Server pornit la http://localhost:8000
+2026-07-20 13:17:48 | INFO     | __main__ | Fișier sesiune: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_8e7abc4b-f1b3-4735-b3c7-a419b10d111c.json
+2026-07-20 13:22:58 | INFO     | conversation_context | Tokeni System Prompt: 4554
+2026-07-20 13:22:58 | INFO     | session_manager | Sesiune încărcată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_8e7abc4b-f1b3-4735-b3c7-a419b10d111c.json | mesaje de context restaurate: 6 | mesaje vizibile restaurate: 4
+2026-07-20 13:22:58 | INFO     | __main__ | Server pornit la http://localhost:8000
+2026-07-20 13:22:58 | INFO     | __main__ | Fișier sesiune: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_8e7abc4b-f1b3-4735-b3c7-a419b10d111c.json
+2026-07-20 13:28:24 | INFO     | conversation_context | Tokeni System Prompt: 4554
+2026-07-20 13:28:24 | INFO     | session_manager | Sesiune încărcată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_8e7abc4b-f1b3-4735-b3c7-a419b10d111c.json | mesaje de context restaurate: 6 | mesaje vizibile restaurate: 4
+2026-07-20 13:33:25 | INFO     | conversation_context | Tokeni System Prompt: 4554
+2026-07-20 13:33:25 | INFO     | session_manager | Sesiune încărcată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_8e7abc4b-f1b3-4735-b3c7-a419b10d111c.json | mesaje de context restaurate: 6 | mesaje vizibile restaurate: 4
+2026-07-20 13:40:01 | INFO     | conversation_context | Tokeni System Prompt: 4554
+2026-07-20 13:40:01 | INFO     | session_manager | Sesiune încărcată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_8e7abc4b-f1b3-4735-b3c7-a419b10d111c.json | mesaje de context restaurate: 6 | mesaje vizibile restaurate: 4
+2026-07-20 13:40:01 | INFO     | __main__ | Server pornit la http://localhost:8000
+2026-07-20 13:40:01 | INFO     | __main__ | Fișier sesiune: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_8e7abc4b-f1b3-4735-b3c7-a419b10d111c.json
+2026-07-20 13:40:26 | INFO     | agent | Chunk-uri găsite inițial: 3 | injectate: 3 | tokeni folosiți: 309
+2026-07-20 13:40:31 | INFO     | agent | TOOL APELAT: game_guide_lookup cu argumentele: {'request_type': 'beginner_strategy', 'game_name': 'Metin2'}
+2026-07-20 13:40:32 | INFO     | agent | REZULTAT TOOL 'game_guide_lookup': {'found': True, 'game_name': 'Metin2', 'request_type': 'beginner_strategy', 'source_title': 'Metin2', 'source_url': 'https://en.wikipedia.org/wiki/Metin2', 'source_text': 'Metin2 is a massively multiplayer online role-playing game (MMORPG) developed by Ymir Entertainment and first released in South Korea in 2004. The game is published in Europe and other regions by Gameforge. It is known for its action-oriented combat system, open-world player interaction, and long-term live service support.\nSince its release, Metin2 has maintained an active international player base and continues to receive regular updates, expansions, and seasonal in-game events.', 'answer_guidance': "Answer in the user's language. Give at most 5 short beginner tips based only on mechanics supported by the source. Do not claim that the strategy is optimal, current or patch-specific. Do not mention internal tool names. Mention the Wikipedia source once at the end."}
+2026-07-20 13:40:41 | INFO     | agent | Total input tokens: 30023 | output tokens: 772 | cost estimat: 0.067766
+2026-07-20 13:40:41 | INFO     | agent | Timp de răspuns: 21.543s
+2026-07-20 13:40:41 | INFO     | session_manager | Sesiune salvată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_8e7abc4b-f1b3-4735-b3c7-a419b10d111c.json
+2026-07-20 14:18:16 | INFO     | conversation_context | Tokeni System Prompt: 4554
+2026-07-20 14:18:16 | INFO     | session_manager | Sesiune încărcată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_8e7abc4b-f1b3-4735-b3c7-a419b10d111c.json | mesaje de context restaurate: 10 | mesaje vizibile restaurate: 6
+2026-07-20 14:28:10 | INFO     | conversation_context | Tokeni System Prompt: 4554
+2026-07-20 14:28:10 | INFO     | session_manager | Sesiune încărcată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_8e7abc4b-f1b3-4735-b3c7-a419b10d111c.json | mesaje de context restaurate: 10 | mesaje vizibile restaurate: 6
+2026-07-20 14:28:10 | INFO     | __main__ | Server pornit la http://localhost:8000
+2026-07-20 14:28:10 | INFO     | __main__ | Fișier sesiune: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_8e7abc4b-f1b3-4735-b3c7-a419b10d111c.json
+2026-07-20 14:29:11 | INFO     | agent | Chunk-uri găsite inițial: 3 | injectate: 3 | tokeni folosiți: 303
+2026-07-20 14:29:16 | INFO     | agent | TOOL APELAT: game_guide_lookup cu argumentele: {'request_type': 'beginner_strategy', 'game_name': 'Metin2'}
+2026-07-20 14:29:17 | INFO     | agent | REZULTAT TOOL 'game_guide_lookup': {'found': True, 'game_name': 'Metin2', 'request_type': 'beginner_strategy', 'source_title': 'Metin2', 'source_url': 'https://en.wikipedia.org/wiki/Metin2', 'source_text': 'Metin2 is a massively multiplayer online role-playing game (MMORPG) developed by Ymir Entertainment and first released in South Korea in 2004. The game is published in Europe and other regions by Gameforge. It is known for its action-oriented combat system, open-world player interaction, and long-term live service support.\nSince its release, Metin2 has maintained an active international player base and continues to receive regular updates, expansions, and seasonal in-game events.', 'answer_guidance': "Answer in the user's language. Give at most 5 short beginner tips based only on mechanics supported by the source. Do not claim that the strategy is optimal, current or patch-specific. Do not mention internal tool names. Mention the Wikipedia source once at the end."}
+2026-07-20 14:29:29 | INFO     | agent | Total input tokens: 44850 | output tokens: 988 | cost estimat: 0.099580
+2026-07-20 14:29:29 | INFO     | agent | Timp de răspuns: 24.362s
+2026-07-20 14:29:29 | INFO     | session_manager | Sesiune salvată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_8e7abc4b-f1b3-4735-b3c7-a419b10d111c.json
+2026-07-20 14:30:06 | INFO     | agent | Chunk-uri găsite inițial: 3 | injectate: 3 | tokeni folosiți: 307
+2026-07-20 14:30:14 | INFO     | agent | TOOL APELAT: game_guide_lookup cu argumentele: {'request_type': 'overview', 'game_name': 'Metin2'}
+2026-07-20 14:30:15 | INFO     | agent | REZULTAT TOOL 'game_guide_lookup': {'found': True, 'game_name': 'Metin2', 'request_type': 'overview', 'source_title': 'Metin2', 'source_url': 'https://en.wikipedia.org/wiki/Metin2', 'source_text': 'Metin2 is a massively multiplayer online role-playing game (MMORPG) developed by Ymir Entertainment and first released in South Korea in 2004. The game is published in Europe and other regions by Gameforge. It is known for its action-oriented combat system, open-world player interaction, and long-term live service support.\nSince its release, Metin2 has maintained an active international player base and continues to receive regular updates, expansions, and seasonal in-game events.', 'answer_guidance': "Answer in the user's language. Give a concise overview in at most 6 short sentences. Explain what type of game it is and its main objective. Use only source-supported information. Do not copy the source word for word. Mention the Wikipedia source once at the end."}
+2026-07-20 14:30:21 | INFO     | agent | TOOL APELAT: game_guide_lookup cu argumentele: {'request_type': 'term_explanation', 'game_name': 'Metin2', 'term': 'character classes'}
+2026-07-20 14:30:22 | INFO     | agent | REZULTAT TOOL 'game_guide_lookup': {'found': True, 'game_name': 'Metin2', 'term': 'character classes', 'request_type': 'term_explanation', 'source_title': 'Metin2', 'source_url': 'https://en.wikipedia.org/wiki/Metin2', 'source_text': '== Character classes ==', 'answer_guidance': "Answer in the user's language. Explain the term clearly in 2 to 4 short sentences. Start with what the term means or what it stands for, then explain how it is connected to the game. Use only the returned Wikipedia passage. Do not mention internal tool names or request types. Mention the Wikipedia source once at the end."}
+2026-07-20 14:30:32 | INFO     | agent | Total input tokens: 69285 | output tokens: 1156 | cost estimat: 0.150130
+2026-07-20 14:30:32 | INFO     | agent | Timp de răspuns: 28.006s
+2026-07-20 14:30:32 | INFO     | session_manager | Sesiune salvată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_8e7abc4b-f1b3-4735-b3c7-a419b10d111c.json
+2026-07-20 14:31:01 | INFO     | agent | Chunk-uri găsite inițial: 3 | injectate: 3 | tokeni folosiți: 278
+2026-07-20 14:31:06 | INFO     | agent | TOOL APELAT: game_guide_lookup cu argumentele: {'request_type': 'overview', 'game_name': 'Metin2'}
+2026-07-20 14:31:06 | INFO     | agent | REZULTAT TOOL 'game_guide_lookup': {'found': True, 'game_name': 'Metin2', 'request_type': 'overview', 'source_title': 'Metin2', 'source_url': 'https://en.wikipedia.org/wiki/Metin2', 'source_text': 'Metin2 is a massively multiplayer online role-playing game (MMORPG) developed by Ymir Entertainment and first released in South Korea in 2004. The game is published in Europe and other regions by Gameforge. It is known for its action-oriented combat system, open-world player interaction, and long-term live service support.\nSince its release, Metin2 has maintained an active international player base and continues to receive regular updates, expansions, and seasonal in-game events.', 'answer_guidance': "Answer in the user's language. Give a concise overview in at most 6 short sentences. Explain what type of game it is and its main objective. Use only source-supported information. Do not copy the source word for word. Mention the Wikipedia source once at the end."}
+2026-07-20 14:31:13 | INFO     | agent | TOOL APELAT: game_guide_lookup cu argumentele: {'request_type': 'term_explanation', 'game_name': 'Metin2', 'term': 'server'}
+2026-07-20 14:31:14 | INFO     | agent | REZULTAT TOOL 'game_guide_lookup': {'found': False, 'game_name': 'Metin2', 'term': 'server', 'request_type': 'term_explanation', 'error': 'Wikipedia returned an HTTP error: 429 Client Error: Too Many Requests for url: https://en.wikipedia.org/w/api.php?action=query&prop=extracts%7Cinfo&titles=List+of+massively+multiplayer+online+role-playing+games&explaintext=1&redirects=1&inprop=url&format=json&formatversion=2&utf8=1', 'fallback': 'Tell the user that Wikipedia could not be accessed.'}
+2026-07-20 14:31:25 | INFO     | agent | Total input tokens: 95976 | output tokens: 1271 | cost estimat: 0.204662
+2026-07-20 14:31:25 | INFO     | agent | Timp de răspuns: 26.698s
+2026-07-20 14:31:25 | INFO     | session_manager | Sesiune salvată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_8e7abc4b-f1b3-4735-b3c7-a419b10d111c.json
+2026-07-20 14:39:05 | INFO     | conversation_context | Tokeni System Prompt: 4554
+2026-07-20 14:39:05 | INFO     | session_manager | Sesiune încărcată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_8e7abc4b-f1b3-4735-b3c7-a419b10d111c.json | mesaje de context restaurate: 26 | mesaje vizibile restaurate: 12
+2026-07-20 14:39:05 | INFO     | __main__ | Server pornit la http://localhost:8000
+2026-07-20 14:39:05 | INFO     | __main__ | Fișier sesiune: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_8e7abc4b-f1b3-4735-b3c7-a419b10d111c.json
+2026-07-20 14:42:04 | INFO     | conversation_context | Tokeni System Prompt: 4554
+2026-07-20 14:42:04 | INFO     | session_manager | Sesiune încărcată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_8e7abc4b-f1b3-4735-b3c7-a419b10d111c.json | mesaje de context restaurate: 26 | mesaje vizibile restaurate: 12
+2026-07-20 14:42:04 | INFO     | __main__ | Server pornit la http://localhost:8000
+2026-07-20 14:42:04 | INFO     | __main__ | Fișier sesiune: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_8e7abc4b-f1b3-4735-b3c7-a419b10d111c.json
+2026-07-20 14:42:15 | INFO     | __main__ | Conversație ștearsă: e73c5ea2-c941-4641-8f71-b3d80ff29131
+2026-07-20 14:55:37 | INFO     | __main__ | Numar total de chunk-uri: 83
+2026-07-20 14:55:37 | INFO     | __main__ | Generez embedding 1/83
+2026-07-20 14:55:43 | INFO     | __main__ | Generez embedding 2/83
+2026-07-20 14:55:46 | INFO     | __main__ | Generez embedding 3/83
+2026-07-20 14:55:48 | INFO     | __main__ | Generez embedding 4/83
+2026-07-20 14:55:51 | INFO     | __main__ | Generez embedding 5/83
+2026-07-20 14:55:53 | INFO     | __main__ | Generez embedding 6/83
+2026-07-20 14:55:56 | INFO     | __main__ | Generez embedding 7/83
+2026-07-20 14:55:59 | INFO     | __main__ | Generez embedding 8/83
+2026-07-20 14:56:01 | INFO     | __main__ | Generez embedding 9/83
+2026-07-20 14:56:04 | INFO     | __main__ | Generez embedding 10/83
+2026-07-20 14:56:06 | INFO     | __main__ | Generez embedding 11/83
+2026-07-20 14:56:09 | INFO     | __main__ | Generez embedding 12/83
+2026-07-20 14:56:11 | INFO     | __main__ | Generez embedding 13/83
+2026-07-20 14:56:14 | INFO     | __main__ | Generez embedding 14/83
+2026-07-20 14:56:17 | INFO     | __main__ | Generez embedding 15/83
+2026-07-20 14:56:19 | INFO     | __main__ | Generez embedding 16/83
+2026-07-20 14:56:22 | INFO     | __main__ | Generez embedding 17/83
+2026-07-20 14:56:24 | INFO     | __main__ | Generez embedding 18/83
+2026-07-20 14:56:27 | INFO     | __main__ | Generez embedding 19/83
+2026-07-20 14:56:29 | INFO     | __main__ | Generez embedding 20/83
+2026-07-20 14:56:32 | INFO     | __main__ | Generez embedding 21/83
+2026-07-20 14:56:35 | INFO     | __main__ | Generez embedding 22/83
+2026-07-20 14:56:37 | INFO     | __main__ | Generez embedding 23/83
+2026-07-20 14:56:40 | INFO     | __main__ | Generez embedding 24/83
+2026-07-20 14:56:42 | INFO     | __main__ | Generez embedding 25/83
+2026-07-20 14:56:45 | INFO     | __main__ | Generez embedding 26/83
+2026-07-20 14:56:48 | INFO     | __main__ | Generez embedding 27/83
+2026-07-20 14:56:50 | INFO     | __main__ | Generez embedding 28/83
+2026-07-20 14:56:53 | INFO     | __main__ | Generez embedding 29/83
+2026-07-20 14:56:55 | INFO     | __main__ | Generez embedding 30/83
+2026-07-20 14:56:58 | INFO     | __main__ | Generez embedding 31/83
+2026-07-20 14:57:00 | INFO     | __main__ | Generez embedding 32/83
+2026-07-20 14:57:03 | INFO     | __main__ | Generez embedding 33/83
+2026-07-20 14:57:06 | INFO     | __main__ | Generez embedding 34/83
+2026-07-20 14:57:08 | INFO     | __main__ | Generez embedding 35/83
+2026-07-20 14:57:11 | INFO     | __main__ | Generez embedding 36/83
+2026-07-20 14:57:13 | INFO     | __main__ | Generez embedding 37/83
+2026-07-20 14:57:16 | INFO     | __main__ | Generez embedding 38/83
+2026-07-20 14:57:18 | INFO     | __main__ | Generez embedding 39/83
+2026-07-20 14:57:21 | INFO     | __main__ | Generez embedding 40/83
+2026-07-20 14:57:23 | INFO     | __main__ | Generez embedding 41/83
+2026-07-20 14:57:26 | INFO     | __main__ | Generez embedding 42/83
+2026-07-20 14:57:29 | INFO     | __main__ | Generez embedding 43/83
+2026-07-20 14:57:31 | INFO     | __main__ | Generez embedding 44/83
+2026-07-20 14:57:34 | INFO     | __main__ | Generez embedding 45/83
+2026-07-20 14:57:36 | INFO     | __main__ | Generez embedding 46/83
+2026-07-20 14:57:39 | INFO     | __main__ | Generez embedding 47/83
+2026-07-20 14:57:41 | INFO     | __main__ | Generez embedding 48/83
+2026-07-20 14:57:44 | INFO     | __main__ | Generez embedding 49/83
+2026-07-20 14:57:47 | INFO     | __main__ | Generez embedding 50/83
+2026-07-20 14:57:49 | INFO     | __main__ | Generez embedding 51/83
+2026-07-20 14:57:52 | INFO     | __main__ | Generez embedding 52/83
+2026-07-20 14:57:54 | INFO     | __main__ | Generez embedding 53/83
+2026-07-20 14:57:57 | INFO     | __main__ | Generez embedding 54/83
+2026-07-20 14:57:59 | INFO     | __main__ | Generez embedding 55/83
+2026-07-20 14:58:02 | INFO     | __main__ | Generez embedding 56/83
+2026-07-20 14:58:04 | INFO     | __main__ | Generez embedding 57/83
+2026-07-20 14:58:07 | INFO     | __main__ | Generez embedding 58/83
+2026-07-20 14:58:10 | INFO     | __main__ | Generez embedding 59/83
+2026-07-20 14:58:12 | INFO     | __main__ | Generez embedding 60/83
+2026-07-20 14:58:15 | INFO     | __main__ | Generez embedding 61/83
+2026-07-20 14:58:17 | INFO     | __main__ | Generez embedding 62/83
+2026-07-20 14:58:20 | INFO     | __main__ | Generez embedding 63/83
+2026-07-20 14:58:22 | INFO     | __main__ | Generez embedding 64/83
+2026-07-20 14:58:25 | INFO     | __main__ | Generez embedding 65/83
+2026-07-20 14:58:27 | INFO     | __main__ | Generez embedding 66/83
+2026-07-20 14:58:30 | INFO     | __main__ | Generez embedding 67/83
+2026-07-20 14:58:32 | INFO     | __main__ | Generez embedding 68/83
+2026-07-20 14:58:35 | INFO     | __main__ | Generez embedding 69/83
+2026-07-20 14:58:38 | INFO     | __main__ | Generez embedding 70/83
+2026-07-20 14:58:40 | INFO     | __main__ | Generez embedding 71/83
+2026-07-20 14:58:43 | INFO     | __main__ | Generez embedding 72/83
+2026-07-20 14:58:45 | INFO     | __main__ | Generez embedding 73/83
+2026-07-20 14:58:48 | INFO     | __main__ | Generez embedding 74/83
+2026-07-20 14:58:50 | INFO     | __main__ | Generez embedding 75/83
+2026-07-20 14:58:53 | INFO     | __main__ | Generez embedding 76/83
+2026-07-20 14:58:56 | INFO     | __main__ | Generez embedding 77/83
+2026-07-20 14:58:58 | INFO     | __main__ | Generez embedding 78/83
+2026-07-20 14:59:01 | INFO     | __main__ | Generez embedding 79/83
+2026-07-20 14:59:03 | INFO     | __main__ | Generez embedding 80/83
+2026-07-20 14:59:06 | INFO     | __main__ | Generez embedding 81/83
+2026-07-20 14:59:08 | INFO     | __main__ | Generez embedding 82/83
+2026-07-20 14:59:11 | INFO     | __main__ | Generez embedding 83/83
+2026-07-20 14:59:14 | INFO     | __main__ | Embeddings au fost salvate în: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\embeddings.json

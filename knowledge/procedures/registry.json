@@ -1,0 +1,20 @@
+[
+  {
+    "id": "handle_player_action",
+    "name": "Handle Player Action",
+    "description": "Defines the steps followed by the Game Master when processing a player's action.",
+    "always_load": false
+  },
+  {
+    "id": "start_adventures",
+    "name": "Start Adventures",
+    "description": "Defines how the Game Master collects the required information and starts a new adventure.",
+    "always_load": false
+  },
+  {
+    "id": "employee_handbook",
+    "name": "Employee Handbook",
+    "description": "Contains company procedures and employee support information.",
+    "always_load": false
+  }
+]

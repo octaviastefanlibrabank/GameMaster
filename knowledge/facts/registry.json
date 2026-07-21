@@ -1,0 +1,14 @@
+[
+  {
+    "id": "game_rules",
+    "name": "Core Game Rules",
+    "description": "Regulile si conceptele generale ale chatbotului Game Master.",
+    "always_load": true
+  },
+  {
+    "id": "magic_items",
+    "name": "Magic Items",
+    "description": "Informatii despre obiectele magice disponibile in aventura.",
+    "always_load": false
+  }
+]
