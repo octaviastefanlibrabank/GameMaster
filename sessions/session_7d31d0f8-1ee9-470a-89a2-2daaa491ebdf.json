@@ -3,7 +3,7 @@
   "session_id": "7d31d0f8-1ee9-470a-89a2-2daaa491ebdf",
   "title": "cum se joaca minecraft?",
   "created_at": "2026-07-17T11:51:05.899752+00:00",
-  "updated_at": "2026-07-20T08:42:58.758164+00:00",
+  "updated_at": "2026-07-21T06:57:12.132193+00:00",
   "context_messages": [
     {
       "role": "user",
@@ -151,6 +151,10 @@
   "metrics": {
     "input_tokens": 54518,
     "output_tokens": 725,
-    "compression_count": 0
-  }
+    "compression_count": 0,
+    "last_response_time": 0.0,
+    "total_response_time": 0.0,
+    "response_count": 0
+  },
+  "owner": "calin"
 }

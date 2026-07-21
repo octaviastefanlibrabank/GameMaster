@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 from html import escape
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from string import Template
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, quote, unquote, urlsplit
 
 from agent import Agent
 from conversation_context import (
@@ -34,23 +34,34 @@ embeddings_client = EmbeddingsClient()
 
 
 # ---------------------------------------------------------
-# MULTIPLE CONVERSATIONS PER USER
+# ONE SEPARATE HISTORY PER PERSON
 # ---------------------------------------------------------
 #
-# A single user can have multiple separate conversations,
-# each with its own session_id, history, internal context,
-# tokens and cost.
+# Each logged-in email gets its own UserConversationState
+# (see below), so two different people never see or affect
+# each other's conversations. Within that state, a single
+# user can still have multiple separate conversations, each
+# with its own session_id, history, internal context, tokens
+# and cost - only one of them is "active" in memory at a time.
+# Switching conversations first saves the current one, then
+# loads the requested one.
 #
-# At any given time, a single conversation is "active" in
-# memory (conversation_context, chat_history, agent).
-# Switching conversations first saves the current one,
-# then loads the requested one.
+# On disk, ownership is just an "owner" field (the email
+# address used to log in) stored inside each
+# sessions/session_<id>.json file, and
+# SessionManager filters/checks it wherever it matters
+# (listing, loading, deleting, tracking the active conversation).
 
-def migrate_legacy_session_if_needed():
+def migrate_legacy_session_if_needed(owner):
     """
-    Migrates the old sessions/current_session.json file
-    (single-conversation format) to the new multi-conversation
-    format, without losing history already saved by the user.
+    Migrates the old sessions/current_session.json file (the
+    original single-conversation format, from before multiple
+    conversations - let alone multiple users - existed) to the
+    new format, assigning it to owner so that history is not lost.
+
+    This only ever runs once: the source file is renamed away
+    afterwards, so on every later login this immediately returns
+    None.
     """
 
     legacy_path = (
@@ -92,13 +103,17 @@ def migrate_legacy_session_if_needed():
             break
 
     legacy_data["session_id"] = new_id
+    legacy_data["owner"] = owner
     legacy_data["title"] = title
     legacy_data.setdefault(
         "created_at",
         legacy_data.get("updated_at")
     )
 
-    new_manager = SessionManager(new_id)
+    new_manager = SessionManager(
+        new_id,
+        owner=owner
+    )
 
     new_manager.session_path.write_text(
         json.dumps(
@@ -117,25 +132,138 @@ def migrate_legacy_session_if_needed():
     )
 
     logger.info(
-        "Conversația veche a fost migrată: %s",
+        "Conversația veche a fost migrată "
+        "și asignată utilizatorului %s: %s",
+        owner,
         new_manager.session_path
     )
 
     return new_id
 
 
-def resolve_startup_session_id():
+def adopt_legacy_shared_state(owner):
     """
-    Determines which conversation should be opened
-    when the server starts:
+    One-time adoption, by the first user who logs in after this
+    per-user history feature was added, of everything that used
+    to be shared between everyone:
 
-    1. the previous active conversation, if it still exists;
-    2. the conversation migrated from the old format, if any;
-    3. the most recently saved conversation, if another exists;
-    4. a new conversation, otherwise.
+    - every sessions/session_<id>.json file saved before
+      conversations had an owner is assigned to owner;
+    - the old global "active conversation" pointer
+      (sessions/active_session.json) is read, so owner resumes
+      exactly the conversation that was active before, and then
+      renamed to a .bak file so this only ever happens once.
+
+    Returns the previously active session_id (if the old pointer
+    file existed and had one), otherwise None.
     """
 
-    active_id = SessionManager.get_active_session_id()
+    directory = SessionManager.sessions_directory_path()
+
+    for file_path in directory.glob("session_*.json"):
+        try:
+            session_data = json.loads(
+                file_path.read_text(
+                    encoding="utf-8"
+                )
+            )
+
+        except (
+            OSError,
+            json.JSONDecodeError
+        ):
+            continue
+
+        if not isinstance(session_data, dict):
+            continue
+
+        # Already owned (either always had an owner, or was
+        # already adopted) - leave it alone.
+        if session_data.get("owner"):
+            continue
+
+        session_data["owner"] = owner
+
+        try:
+            file_path.write_text(
+                json.dumps(
+                    session_data,
+                    ensure_ascii=False,
+                    indent=2,
+                    default=str
+                ),
+                encoding="utf-8"
+            )
+
+        except OSError as error:
+            logger.error(
+                "Eroare la asignarea proprietarului "
+                "conversației %s: %s: %s",
+                file_path.name,
+                type(error).__name__,
+                error
+            )
+
+    legacy_active_path = (
+        directory
+        / "active_session.json"
+    )
+
+    if not legacy_active_path.exists():
+        return None
+
+    legacy_session_id = None
+
+    try:
+        legacy_active_data = json.loads(
+            legacy_active_path.read_text(
+                encoding="utf-8"
+            )
+        )
+
+        if isinstance(legacy_active_data, dict):
+            legacy_session_id = legacy_active_data.get(
+                "active_session_id"
+            )
+
+    except (
+        OSError,
+        json.JSONDecodeError
+    ):
+        pass
+
+    # Keep the old file as a backup, outside the
+    # normal conversation loading flow.
+    legacy_active_path.rename(
+        legacy_active_path.with_suffix(".json.bak")
+    )
+
+    if (
+        not isinstance(legacy_session_id, str)
+        or not legacy_session_id.strip()
+    ):
+        return None
+
+    return legacy_session_id.strip()
+
+
+def resolve_startup_session_id(owner):
+    """
+    Determines which conversation should be opened for owner
+    when they log in:
+
+    1. their own previously active conversation, if it still exists;
+    2. the conversation migrated from the old single-conversation
+       format, if any (a one-time, global migration);
+    3. for the first user to log in after per-user history was
+       introduced: every conversation saved while history was
+       still shared between everyone, resuming whichever one
+       was active back then;
+    4. this user's own most recently saved conversation, if any;
+    5. a new conversation, otherwise.
+    """
+
+    active_id = SessionManager.get_active_session_id(owner)
 
     if active_id:
         active_path = (
@@ -143,15 +271,28 @@ def resolve_startup_session_id():
             / f"session_{active_id}.json"
         )
 
-        if active_path.exists():
+        if (
+            active_path.exists()
+            and SessionManager.get_session_owner(active_id) == owner
+        ):
             return active_id
 
-    migrated_id = migrate_legacy_session_if_needed()
+    migrated_id = migrate_legacy_session_if_needed(owner)
 
     if migrated_id:
         return migrated_id
 
-    existing_sessions = SessionManager.list_sessions()
+    adopted_active_id = adopt_legacy_shared_state(owner)
+
+    if (
+        adopted_active_id
+        and SessionManager.get_session_owner(adopted_active_id) == owner
+    ):
+        return adopted_active_id
+
+    existing_sessions = SessionManager.list_sessions(
+        owner=owner
+    )
 
     if existing_sessions:
         return existing_sessions[0]["session_id"]
@@ -195,83 +336,174 @@ def build_conversation_title(message):
     return f"{truncated.rstrip()}…"
 
 
-# session_manager, conversation_context, chat_history,
-# conversation_title, active_session_id and agent together
-# describe the current active conversation. They are
-# reassigned by create_new_conversation() and
-# switch_conversation().
-
-active_session_id = resolve_startup_session_id()
-
-session_manager = SessionManager(
-    active_session_id
-)
-
-conversation_context = ConversationContext()
-
-logger.debug(
-    "Tokeni System Prompt: %d",
-    conversation_context.system_prompt_tokens
-)
-
-# Load the previously saved conversation.
-#
-# If the file does not exist yet,
-# chat_history will be an empty list.
-chat_history = session_manager.load_session(
-    conversation_context
-)
-
-conversation_title = session_manager.title
-
-SessionManager.set_active_session_id(
-    active_session_id
-)
-
-
-# ---------------------------------------------------------
-# AGENT CREATION
-# ---------------------------------------------------------
-
-# The agent receives the context after the saved
-# session has been loaded.
-agent = Agent(
-    llm_client=llm_client,
-    context=conversation_context,
-    tools=tools,
-    embeddings_client=embeddings_client
-)
-
-
-def save_current_session():
+def generate_conversation_title(user_message, ai_response):
     """
-    Automatically saves:
+    Asks the model for a short title (3-6 words) that
+    summarizes the opening exchange of a new conversation.
 
-    - the history visible in the interface;
-    - the conversation title;
-    - the context used by the model;
-    - the tool results;
-    - the input and output tokens;
-    - the number of compressions.
+    Falls back to build_conversation_title() (no extra API
+    call) if the model call fails or returns something unusable,
+    so a broken title never blocks saving the conversation.
     """
 
-    return session_manager.save_session(
-        conversation_context,
-        chat_history,
-        title=conversation_title
-    )
+    fallback = build_conversation_title(user_message)
+
+    if (
+        not isinstance(ai_response, str)
+        or not ai_response.strip()
+    ):
+        return fallback
+
+    messages = [
+        {
+            "role": "system",
+            "content": (
+                "Generezi titluri scurte pentru conversații, "
+                "în limba română. Pe baza schimbului de mesaje "
+                "de mai jos, răspunde DOAR cu un titlu de 3-6 "
+                "cuvinte care rezumă subiectul, fără ghilimele "
+                "și fără punct la final."
+            )
+        },
+        {
+            "role": "user",
+            "content": (
+                f"Utilizator: {user_message}\n\n"
+                f"Asistent: {ai_response}"
+            )
+        }
+    ]
+
+    result = llm_client.generate_response(messages)
+
+    if result.get("error"):
+        return fallback
+
+    title = result.get("message", {}).get("content")
+
+    if not isinstance(title, str):
+        return fallback
+
+    title = title.strip().strip("\"'“”").strip()
+
+    if not title:
+        return fallback
+
+    max_length = 60
+
+    if len(title) > max_length:
+        title = title[:max_length].rstrip()
+
+    return title
 
 
-# If we started with a brand-new conversation
-# (no saved file yet), write it to disk right
-# away so it shows up in the sidebar.
-if not session_manager.session_path.exists():
-    save_current_session()
-
-
-def create_new_conversation():
+class UserConversationState:
     """
-    Creates a new conversation and makes it active.
+    Everything that describes one logged-in user's active
+    conversation: session_manager, conversation_context,
+    chat_history, conversation_title, active_session_id and
+    agent, bundled together.
+
+    Each email gets its own instance (see get_user_state()
+    below), created lazily on first request and cached for the
+    lifetime of the server, so conversations are never shared
+    between different people using the app.
+    """
+
+    def __init__(self, email):
+        self.email = email
+
+        self.active_session_id = resolve_startup_session_id(
+            email
+        )
+
+        self.session_manager = SessionManager(
+            self.active_session_id,
+            owner=email
+        )
+
+        self.conversation_context = ConversationContext()
+
+        logger.debug(
+            "Tokeni System Prompt (%s): %d",
+            email,
+            self.conversation_context.system_prompt_tokens
+        )
+
+        # Load the previously saved conversation.
+        #
+        # If the file does not exist yet,
+        # chat_history will be an empty list.
+        self.chat_history = self.session_manager.load_session(
+            self.conversation_context
+        )
+
+        self.conversation_title = self.session_manager.title
+
+        SessionManager.set_active_session_id(
+            self.active_session_id,
+            owner=email
+        )
+
+        # The agent receives the context after the saved
+        # session has been loaded.
+        self.agent = Agent(
+            llm_client=llm_client,
+            context=self.conversation_context,
+            tools=tools,
+            embeddings_client=embeddings_client
+        )
+
+        # If we started with a brand-new conversation
+        # (no saved file yet), write it to disk right
+        # away so it shows up in the sidebar.
+        if not self.session_manager.session_path.exists():
+            self.save()
+
+    def save(self):
+        """
+        Automatically saves:
+
+        - the history visible in the interface;
+        - the conversation title;
+        - the context used by the model;
+        - the tool results;
+        - the input and output tokens;
+        - the number of compressions.
+        """
+
+        return self.session_manager.save_session(
+            self.conversation_context,
+            self.chat_history,
+            title=self.conversation_title
+        )
+
+
+# Active conversation state, keyed by email. Populated
+# lazily by get_user_state() the first time each person makes
+# a request, and kept around for as long as the server runs.
+user_states = {}
+
+
+def get_user_state(email):
+    """
+    Returns email's active conversation state, creating
+    and loading it (see UserConversationState) on first use.
+    """
+
+    state = user_states.get(email)
+
+    if state is None:
+        state = UserConversationState(email)
+        user_states[email] = state
+
+    return state
+
+
+def create_new_conversation(state):
+    """
+    Creates a new conversation for state's user and makes
+    it active.
 
     - saves the current conversation first;
     - generates a unique ID (uuid4);
@@ -281,48 +513,45 @@ def create_new_conversation():
     - the initial title is "Conversație nouă".
     """
 
-    global active_session_id
-    global session_manager
-    global conversation_context
-    global chat_history
-    global conversation_title
-    global agent
-
-    save_current_session()
+    state.save()
 
     new_id = SessionManager.generate_session_id()
 
-    session_manager = SessionManager(new_id)
-    conversation_context = ConversationContext()
-    chat_history = []
-    conversation_title = DEFAULT_CONVERSATION_TITLE
-    active_session_id = new_id
+    state.session_manager = SessionManager(
+        new_id,
+        owner=state.email
+    )
+    state.conversation_context = ConversationContext()
+    state.chat_history = []
+    state.conversation_title = DEFAULT_CONVERSATION_TITLE
+    state.active_session_id = new_id
 
-    agent = Agent(
+    state.agent = Agent(
         llm_client=llm_client,
-        context=conversation_context,
+        context=state.conversation_context,
         tools=tools,
         embeddings_client=embeddings_client
     )
 
     SessionManager.set_active_session_id(
-        active_session_id
+        state.active_session_id,
+        owner=state.email
     )
 
     # Immediately write the empty conversation to disk,
     # so it shows up in the sidebar.
-    save_current_session()
+    state.save()
 
 
-def build_export_data():
+def build_export_data(state):
     """
-    Builds the exportable data of the active conversation:
+    Builds the exportable data of state's active conversation:
     title, export date and visible history.
     """
 
     return {
         "title": (
-            conversation_title
+            state.conversation_title
             or DEFAULT_CONVERSATION_TITLE
         ),
 
@@ -332,22 +561,21 @@ def build_export_data():
             ).isoformat()
         ),
 
-        "chat_history": chat_history
+        "chat_history": state.chat_history
     }
 
 
-def import_conversation_from_json(raw_json):
+def import_conversation_from_json(state, raw_json):
     """
-    Creates a new conversation from a previously exported
-    history (JSON with a list of user/assistant messages).
+    Creates a new conversation for state's user from a
+    previously exported history (JSON with a list of
+    user/assistant messages).
 
     Accepts either the exact format produced by
     build_export_data(), or a plain list of messages.
 
     Returns True if the import succeeded.
     """
-
-    global conversation_title
 
     try:
         data = json.loads(
@@ -418,9 +646,9 @@ def import_conversation_from_json(raw_json):
 
     # The imported conversation becomes a new, separate
     # conversation, so it does not mix with the current one.
-    create_new_conversation()
+    create_new_conversation(state)
 
-    chat_history.extend(
+    state.chat_history.extend(
         imported_history
     )
 
@@ -434,39 +662,35 @@ def import_conversation_from_json(raw_json):
         isinstance(imported_title, str)
         and imported_title.strip()
     ):
-        conversation_title = imported_title.strip()
+        state.conversation_title = imported_title.strip()
 
     else:
-        conversation_title = build_conversation_title(
+        state.conversation_title = build_conversation_title(
             imported_history[0]["content"]
         )
 
-    save_current_session()
+    state.save()
 
     logger.info(
-        "Conversație importată cu succes: %d mesaje",
+        "Conversație importată cu succes pentru "
+        "utilizatorul %s: %d mesaje",
+        state.email,
         len(imported_history)
     )
 
     return True
 
 
-def switch_conversation(target_session_id):
+def switch_conversation(state, target_session_id):
     """
-    Switches to an existing conversation.
+    Switches state's user to one of their own existing
+    conversations.
 
     - saves the current conversation first;
     - loads the history and context of the requested one;
     - recreates the Agent with the new context;
     - does not merge messages between conversations.
     """
-
-    global active_session_id
-    global session_manager
-    global conversation_context
-    global chat_history
-    global conversation_title
-    global agent
 
     if (
         not isinstance(target_session_id, str)
@@ -476,7 +700,7 @@ def switch_conversation(target_session_id):
 
     target_session_id = target_session_id.strip()
 
-    if target_session_id == active_session_id:
+    if target_session_id == state.active_session_id:
         return
 
     target_path = (
@@ -491,51 +715,63 @@ def switch_conversation(target_session_id):
         )
         return
 
-    save_current_session()
+    # Only allow switching to a conversation owned by this
+    # same user - otherwise one person could read another
+    # person's history just by guessing/reusing a session_id.
+    if (
+        SessionManager.get_session_owner(target_session_id)
+        != state.email
+    ):
+        logger.warning(
+            "Conversația cerută nu aparține "
+            "utilizatorului %s: %s",
+            state.email,
+            target_session_id
+        )
+        return
 
-    new_manager = SessionManager(target_session_id)
+    state.save()
+
+    new_manager = SessionManager(
+        target_session_id,
+        owner=state.email
+    )
     new_context = ConversationContext()
     new_chat_history = new_manager.load_session(
         new_context
     )
 
-    session_manager = new_manager
-    conversation_context = new_context
-    chat_history = new_chat_history
-    conversation_title = new_manager.title
-    active_session_id = target_session_id
+    state.session_manager = new_manager
+    state.conversation_context = new_context
+    state.chat_history = new_chat_history
+    state.conversation_title = new_manager.title
+    state.active_session_id = target_session_id
 
-    agent = Agent(
+    state.agent = Agent(
         llm_client=llm_client,
-        context=conversation_context,
+        context=state.conversation_context,
         tools=tools,
         embeddings_client=embeddings_client
     )
 
     SessionManager.set_active_session_id(
-        active_session_id
+        state.active_session_id,
+        owner=state.email
     )
 
 
-def delete_conversation(target_session_id):
+def delete_conversation(state, target_session_id):
     """
-    Deletes an existing conversation.
+    Deletes one of state's user's own conversations.
 
     - if the deleted conversation is the active one,
-      switches to the most recently updated remaining
-      conversation, or starts a brand-new one if none
-      are left;
+      switches to this user's most recently updated
+      remaining conversation, or starts a brand-new one
+      if none are left;
     - does not resave the deleted conversation's file
       (unlike switch_conversation(), which saves the
       current conversation before switching).
     """
-
-    global active_session_id
-    global session_manager
-    global conversation_context
-    global chat_history
-    global conversation_title
-    global agent
 
     if (
         not isinstance(target_session_id, str)
@@ -546,79 +782,93 @@ def delete_conversation(target_session_id):
     target_session_id = target_session_id.strip()
 
     deleted = SessionManager.delete_session(
-        target_session_id
+        target_session_id,
+        owner=state.email
     )
 
     if not deleted:
         logger.warning(
-            "Conversația cerută pentru ștergere "
-            "nu există: %s",
+            "Conversația cerută pentru ștergere nu există "
+            "sau nu aparține utilizatorului %s: %s",
+            state.email,
             target_session_id
         )
         return
 
     logger.info(
-        "Conversație ștearsă: %s",
+        "Conversație ștearsă (utilizator %s): %s",
+        state.email,
         target_session_id
     )
 
-    if target_session_id != active_session_id:
+    if target_session_id != state.active_session_id:
         return
 
-    remaining_sessions = SessionManager.list_sessions()
+    remaining_sessions = SessionManager.list_sessions(
+        owner=state.email
+    )
 
     if remaining_sessions:
         new_id = remaining_sessions[0]["session_id"]
 
-        new_manager = SessionManager(new_id)
+        new_manager = SessionManager(
+            new_id,
+            owner=state.email
+        )
         new_context = ConversationContext()
         new_chat_history = new_manager.load_session(
             new_context
         )
 
-        session_manager = new_manager
-        conversation_context = new_context
-        chat_history = new_chat_history
-        conversation_title = new_manager.title
-        active_session_id = new_id
+        state.session_manager = new_manager
+        state.conversation_context = new_context
+        state.chat_history = new_chat_history
+        state.conversation_title = new_manager.title
+        state.active_session_id = new_id
 
     else:
         new_id = SessionManager.generate_session_id()
 
-        session_manager = SessionManager(new_id)
-        conversation_context = ConversationContext()
-        chat_history = []
-        conversation_title = DEFAULT_CONVERSATION_TITLE
-        active_session_id = new_id
+        state.session_manager = SessionManager(
+            new_id,
+            owner=state.email
+        )
+        state.conversation_context = ConversationContext()
+        state.chat_history = []
+        state.conversation_title = DEFAULT_CONVERSATION_TITLE
+        state.active_session_id = new_id
 
-    agent = Agent(
+    state.agent = Agent(
         llm_client=llm_client,
-        context=conversation_context,
+        context=state.conversation_context,
         tools=tools,
         embeddings_client=embeddings_client
     )
 
     SessionManager.set_active_session_id(
-        active_session_id
+        state.active_session_id,
+        owner=state.email
     )
 
     if not remaining_sessions:
         # Immediately write the new empty conversation
         # to disk, so it shows up in the sidebar.
-        save_current_session()
+        state.save()
 
 
 # ---------------------------------------------------------
 # CONVERSATION SIDEBAR
 # ---------------------------------------------------------
 
-def render_sidebar():
+def render_sidebar(state):
     """
-    Builds the HTML for the list of saved conversations,
-    highlighting the active conversation.
+    Builds the HTML for the list of state's user's own saved
+    conversations, highlighting the active one.
     """
 
-    sessions = SessionManager.list_sessions()
+    sessions = SessionManager.list_sessions(
+        owner=state.email
+    )
 
     if not sessions:
         return (
@@ -647,7 +897,7 @@ def render_sidebar():
 
         item_class = "conversation-item"
 
-        if session_id == active_session_id:
+        if session_id == state.active_session_id:
             item_class += " active"
 
         items_html.append(
@@ -712,15 +962,15 @@ def render_sidebar():
 # CHAT HISTORY VISIBLE IN THE INTERFACE
 # ---------------------------------------------------------
 
-def render_chat_history():
+def render_chat_history(state):
     """
-    Converts the conversation history into HTML.
+    Converts state's conversation history into HTML.
 
     Only shows the user's messages and the Game
     Master's final responses.
     """
 
-    if not chat_history:
+    if not state.chat_history:
         return """
         <div class="empty-state">
             <div class="empty-icon">🎲</div>
@@ -736,7 +986,7 @@ def render_chat_history():
 
     rendered_messages = []
 
-    for message in chat_history:
+    for message in state.chat_history:
         if not isinstance(message, dict):
             continue
 
@@ -964,7 +1214,32 @@ PAGE_TEMPLATE = Template(
             }
 
             .header-menu {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+
                 position: relative;
+            }
+
+            .user-badge {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+
+                font-size: 13px;
+                color: rgba(244, 236, 221, 0.85);
+            }
+
+            .logout-link {
+                color: #f4ecdd;
+                opacity: 0.75;
+
+                font-size: 12px;
+                text-decoration: underline;
+            }
+
+            .logout-link:hover {
+                opacity: 1;
             }
 
             .menu-button {
@@ -1263,7 +1538,11 @@ PAGE_TEMPLATE = Template(
             }
 
             .conversation-heading {
-                padding: 16px 20px 0;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+
+                padding: 18px 20px 14px;
 
                 color: var(--ink);
 
@@ -1273,19 +1552,36 @@ PAGE_TEMPLATE = Template(
                     "Palatino Linotype",
                     serif;
 
-                font-size: 16px;
+                font-size: 17px;
                 font-weight: 700;
+                letter-spacing: 0.2px;
+            }
+
+            .conversation-heading-icon {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                width: 30px;
+                height: 30px;
+                flex: 0 0 auto;
+
+                border-radius: 8px;
+
+                background: var(--primary-light);
+
+                font-size: 15px;
             }
 
             .metrics {
                 display: grid;
 
                 grid-template-columns:
-                    repeat(4, 1fr);
+                    repeat(auto-fit, minmax(150px, 1fr));
 
                 gap: 12px;
 
-                padding: 16px 20px;
+                padding: 4px 20px 18px;
 
                 border-bottom:
                     1px solid
@@ -1296,7 +1592,11 @@ PAGE_TEMPLATE = Template(
             }
 
             .metric {
-                padding: 12px 14px;
+                display: flex;
+                align-items: center;
+                gap: 11px;
+
+                padding: 11px 14px;
 
                 border:
                     1px solid
@@ -1305,24 +1605,79 @@ PAGE_TEMPLATE = Template(
                 border-radius: 10px;
 
                 background: var(--surface);
+
+                transition:
+                    box-shadow 0.2s ease,
+                    border-color 0.2s ease,
+                    transform 0.2s ease;
+            }
+
+            .metric:hover {
+                border-color: var(--accent);
+                transform: translateY(-1px);
+
+                box-shadow:
+                    0 8px 18px
+                    rgba(60, 44, 26, 0.14);
+            }
+
+            .metric-icon {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                width: 32px;
+                height: 32px;
+                flex: 0 0 auto;
+
+                border-radius: 8px;
+
+                background: var(--accent-light);
+
+                font-size: 15px;
+            }
+
+            .metric-cost .metric-icon {
+                background: rgba(77, 122, 79, 0.16);
+            }
+
+            .metric-body {
+                display: flex;
+                flex-direction: column;
+                min-width: 0;
             }
 
             .metric-label {
                 display: block;
 
-                margin-bottom: 5px;
+                margin-bottom: 3px;
 
                 color: var(--muted);
 
-                font-size: 12px;
+                font-size: 11px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.4px;
             }
 
             .metric-value {
+                overflow: hidden;
+
+                color: var(--ink);
+
                 font-size: 16px;
                 font-weight: 700;
+                white-space: nowrap;
+                text-overflow: ellipsis;
+            }
+
+            .metric-cost .metric-value {
+                color: var(--success);
             }
 
             .chat-area {
+                position: relative;
+
                 height: min(58vh, 590px);
                 min-height: 390px;
 
@@ -1331,6 +1686,74 @@ PAGE_TEMPLATE = Template(
                 padding: 24px;
 
                 scroll-behavior: smooth;
+            }
+
+            .loading-overlay {
+                position: absolute;
+                inset: 0;
+                z-index: 5;
+
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+
+                gap: 14px;
+
+                background: rgba(241, 235, 223, 0.92);
+                backdrop-filter: blur(2px);
+            }
+
+            .loading-overlay[hidden] {
+                display: none;
+            }
+
+            .loading-spinner {
+                display: grid;
+
+                width: 56px;
+                height: 56px;
+
+                place-items: center;
+
+                border-radius: 14px;
+                border: 1px solid var(--border);
+
+                background: var(--surface);
+
+                font-size: 26px;
+
+                animation: loading-spin 1.1s ease-in-out infinite;
+            }
+
+            @keyframes loading-spin {
+                0%, 100% {
+                    transform: rotate(0deg);
+                }
+                50% {
+                    transform: rotate(180deg);
+                }
+            }
+
+            .loading-text {
+                margin: 0;
+
+                color: var(--primary-dark);
+
+                font-size: 13.5px;
+                font-weight: 700;
+                letter-spacing: 0.2px;
+
+                animation: loading-pulse 1.4s ease-in-out infinite;
+            }
+
+            @keyframes loading-pulse {
+                0%, 100% {
+                    opacity: 0.55;
+                }
+                50% {
+                    opacity: 1;
+                }
             }
 
             .chat-area::-webkit-scrollbar {
@@ -1700,7 +2123,22 @@ PAGE_TEMPLATE = Template(
                     grid-template-columns:
                         repeat(2, 1fr);
 
-                    padding: 12px;
+                    padding: 4px 12px 14px;
+                }
+
+                .metric {
+                    padding: 9px 10px;
+                }
+
+                .metric-icon {
+                    width: 28px;
+                    height: 28px;
+
+                    font-size: 13px;
+                }
+
+                .metric-value {
+                    font-size: 14px;
                 }
 
                 .chat-area {
@@ -1758,6 +2196,14 @@ PAGE_TEMPLATE = Template(
                 </div>
 
                 <div class="header-menu">
+                    <div class="user-badge">
+                        👤 $current_email
+
+                        <a href="/logout" class="logout-link">
+                            Ieși
+                        </a>
+                    </div>
+
                     <button
                         type="button"
                         id="menu-toggle"
@@ -1834,57 +2280,91 @@ PAGE_TEMPLATE = Template(
 
             <section class="main-panel">
                 <div class="conversation-heading">
+                    <span class="conversation-heading-icon">
+                        📜
+                    </span>
+
                     $conversation_title
                 </div>
 
                 <div class="metrics">
-                    <div class="metric">
-                        <span class="metric-label">
-                            Mesaje trimise
+                    <div class="metric metric-messages">
+                        <span class="metric-icon">
+                            💬
                         </span>
 
-                        <span class="metric-value">
-                            $message_count
-                        </span>
-                    </div>
+                        <span class="metric-body">
+                            <span class="metric-label">
+                                Mesaje trimise
+                            </span>
 
-                    <div class="metric">
-                        <span class="metric-label">
-                            Input tokens
-                        </span>
-
-                        <span class="metric-value">
-                            $input_tokens
+                            <span class="metric-value">
+                                $message_count
+                            </span>
                         </span>
                     </div>
 
-                    <div class="metric">
-                        <span class="metric-label">
-                            Output tokens
+                    <div class="metric metric-input">
+                        <span class="metric-icon">
+                            📥
                         </span>
 
-                        <span class="metric-value">
-                            $output_tokens
-                        </span>
-                    </div>
+                        <span class="metric-body">
+                            <span class="metric-label">
+                                Input tokens
+                            </span>
 
-                    <div class="metric">
-                        <span class="metric-label">
-                            Cost estimat
-                        </span>
-
-                        <span class="metric-value">
-                            $total_cost
+                            <span class="metric-value">
+                                $input_tokens
+                            </span>
                         </span>
                     </div>
 
-                    <div class="metric">
-                        <span class="metric-label">
-                            Timp răspuns
+                    <div class="metric metric-output">
+                        <span class="metric-icon">
+                            📤
                         </span>
 
-                        <span class="metric-value">
-                            $last_response_time
+                        <span class="metric-body">
+                            <span class="metric-label">
+                                Output tokens
+                            </span>
+
+                            <span class="metric-value">
+                                $output_tokens
+                            </span>
+                        </span>
+                    </div>
+
+                    <div class="metric metric-cost">
+                        <span class="metric-icon">
+                            💰
+                        </span>
+
+                        <span class="metric-body">
+                            <span class="metric-label">
+                                Cost estimat
+                            </span>
+
+                            <span class="metric-value">
+                                $total_cost
+                            </span>
+                        </span>
+                    </div>
+
+                    <div class="metric metric-time">
+                        <span class="metric-icon">
+                            ⏱️
+                        </span>
+
+                        <span class="metric-body">
+                            <span class="metric-label">
+                                Timp răspuns
+                            </span>
+
+                            <span class="metric-value">
+                                $last_response_time
+                            </span>
                         </span>
                     </div>
                 </div>
@@ -1894,6 +2374,23 @@ PAGE_TEMPLATE = Template(
                     class="chat-area"
                     aria-live="polite"
                 >
+                    <div
+                        id="loading-overlay"
+                        class="loading-overlay"
+                        hidden
+                    >
+                        <div class="loading-spinner">
+                            🎲
+                        </div>
+
+                        <p
+                            id="loading-text"
+                            class="loading-text"
+                        >
+                            Game Master analizează întrebarea...
+                        </p>
+                    </div>
+
                     $messages_html
                 </section>
 
@@ -1966,12 +2463,85 @@ PAGE_TEMPLATE = Template(
                 "send-button"
             );
 
+            const loadingOverlay = document.getElementById(
+                "loading-overlay"
+            );
+
+            const loadingText = document.getElementById(
+                "loading-text"
+            );
+
+            const loadingMessages = [
+                "Game Master analizează întrebarea...",
+                "Consultă regulile jocului...",
+                "Aruncă zarurile destinului...",
+                "Pregătește răspunsul..."
+            ];
+
+            let loadingMessageIndex = 0;
+            let loadingInterval = null;
+
+            function startLoadingAnimation() {
+                loadingMessageIndex = 0;
+                loadingText.textContent =
+                    loadingMessages[0];
+
+                loadingOverlay.hidden = false;
+
+                scrollChatToBottom();
+
+                loadingInterval = setInterval(
+                    function () {
+                        loadingMessageIndex =
+                            (loadingMessageIndex + 1)
+                            % loadingMessages.length;
+
+                        loadingText.textContent =
+                            loadingMessages[
+                                loadingMessageIndex
+                            ];
+                    },
+                    1700
+                );
+            }
+
             function scrollChatToBottom() {
                 chatArea.scrollTop =
                     chatArea.scrollHeight;
             }
 
             scrollChatToBottom();
+
+            function escapeHtml(text) {
+                const div = document.createElement("div");
+                div.textContent = text;
+                return div.innerHTML;
+            }
+
+            function appendUserMessage(messageText) {
+                const emptyState = chatArea.querySelector(
+                    ".empty-state"
+                );
+
+                if (emptyState) {
+                    emptyState.remove();
+                }
+
+                const row = document.createElement("article");
+                row.className = "message-row user-message";
+
+                row.innerHTML = `
+                    <div class="avatar">TU</div>
+                    <div class="message-content">
+                        <div class="message-label">Tu</div>
+                        <div class="message-bubble user-bubble">$${escapeHtml(messageText)}</div>
+                    </div>
+                `;
+
+                chatArea.appendChild(row);
+
+                scrollChatToBottom();
+            }
 
             input.addEventListener(
                 "keydown",
@@ -1994,10 +2564,18 @@ PAGE_TEMPLATE = Template(
             form.addEventListener(
                 "submit",
                 function () {
+                    const messageText = input.value.trim();
+
+                    if (messageText) {
+                        appendUserMessage(messageText);
+                    }
+
                     sendButton.disabled = true;
 
                     sendButton.textContent =
                         "Se generează...";
+
+                    startLoadingAnimation();
                 }
             );
 
@@ -2069,39 +2647,226 @@ PAGE_TEMPLATE = Template(
 
 
 # ---------------------------------------------------------
+# AUTENTIFICARE SIMPLĂ (DOAR EMAIL)
+# ---------------------------------------------------------
+#
+# Nu există parolă: introducerea unei adrese de email e
+# suficientă pentru a intra. Adresa e păstrată într-un cookie
+# și e folosită atât pentru afișare în antet și în loguri
+# (cine a trimis un mesaj), cât și ca identificator al
+# conversațiilor proprii (vezi UserConversationState /
+# get_user_state) - fiecare adresă de email are propriul
+# istoric, separat de al celorlalți.
+#
+# Emailul e normalizat (spații eliminate, literele aduse la
+# minuscule) înainte de a fi folosit ca identificator, ca
+# "Ana@Exemplu.com" și "ana@exemplu.com" să nu ajungă doi
+# "utilizatori" diferiți cu istorice separate.
+#
+# Pentru că nu există parolă, oricine introduce o anumită
+# adresă "intră" în contul cu acel email și îi vede
+# conversațiile - nivelul acesta de autentificare rămâne
+# suficient doar pentru a separa istoricul, nu pentru a
+# proteja date sensibile.
+
+EMAIL_COOKIE = "gm_email"
+
+
+def is_valid_email(value):
+    """
+    Very basic sanity check for a login email address: not
+    empty, exactly one "@", and a domain part that contains
+    a ".". Good enough to catch typos and junk input - this
+    is not meant to be a full RFC 5322 validator.
+    """
+
+    if not isinstance(value, str):
+        return False
+
+    if value.count("@") != 1:
+        return False
+
+    local_part, domain_part = value.split("@")
+
+    return (
+        bool(local_part)
+        and "." in domain_part
+        and not domain_part.startswith(".")
+        and not domain_part.endswith(".")
+    )
+
+LOGIN_PAGE_TEMPLATE = Template(
+    """<!DOCTYPE html>
+    <html lang="ro">
+    <head>
+        <meta charset="utf-8" />
+        <title>Autentificare - AI Game Master</title>
+        <style>
+            body {
+                margin: 0;
+                min-height: 100vh;
+
+                display: grid;
+                place-items: center;
+
+                background:
+                    linear-gradient(
+                        135deg,
+                        #241e18,
+                        #3d2f22
+                    );
+
+                font-family: system-ui, sans-serif;
+            }
+
+            .login-card {
+                width: 320px;
+                padding: 32px;
+
+                border-radius: 14px;
+                border: 1px solid rgba(173, 127, 52, 0.4);
+
+                background: #2c241c;
+                color: #f4ecdd;
+
+                text-align: center;
+            }
+
+            .login-card h1 {
+                margin: 0 0 6px;
+                font-size: 20px;
+            }
+
+            .login-card p {
+                margin: 0 0 20px;
+
+                color: rgba(244, 236, 221, 0.68);
+                font-size: 13px;
+            }
+
+            .login-card input {
+                box-sizing: border-box;
+                width: 100%;
+
+                padding: 10px 12px;
+                margin-bottom: 14px;
+
+                border: 1px solid rgba(247, 239, 223, 0.35);
+                border-radius: 8px;
+
+                background: rgba(247, 239, 223, 0.08);
+                color: #f4ecdd;
+
+                font-size: 14px;
+            }
+
+            .login-card button {
+                width: 100%;
+                padding: 10px 12px;
+
+                border: none;
+                border-radius: 8px;
+
+                background: #ad7f34;
+                color: #201a14;
+
+                font-size: 14px;
+                font-weight: 700;
+
+                cursor: pointer;
+            }
+
+            .login-error {
+                margin: 0 0 14px;
+
+                color: #ff8a80;
+                font-size: 13px;
+            }
+        </style>
+    </head>
+
+    <body>
+        <div class="login-card">
+            <h1>🎲 AI Game Master</h1>
+
+            <p>
+                Introdu adresa ta de email pentru a continua.
+            </p>
+
+            $error_html
+
+            <form method="POST" action="/login">
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="adresa@exemplu.com"
+                    maxlength="254"
+                    autofocus
+                    required
+                />
+
+                <button type="submit">Intră</button>
+            </form>
+        </div>
+    </body>
+    </html>
+    """
+)
+
+
+def build_login_page(show_error=False):
+    """
+    Builds the simple, password-less login page:
+    just an email field.
+    """
+
+    error_html = (
+        '<p class="login-error">'
+        "Introdu o adresă de email validă."
+        "</p>"
+        if show_error
+        else ""
+    )
+
+    return LOGIN_PAGE_TEMPLATE.substitute(
+        error_html=error_html
+    )
+
+
+# ---------------------------------------------------------
 # CONSTRUIREA PAGINII
 # ---------------------------------------------------------
 
-def build_page():
+def build_page(state):
     """
-    Builds the complete page using:
+    Builds the complete page for state's user, using:
 
-    - the visible history;
-    - the accumulated tokens;
-    - the estimated cost;
-    - the context size.
+    - their visible history;
+    - their accumulated tokens;
+    - their estimated cost;
+    - their context size.
     """
 
     input_tokens = (
-        conversation_context.input_tokens
+        state.conversation_context.input_tokens
     )
 
     output_tokens = (
-        conversation_context.output_tokens
+        state.conversation_context.output_tokens
     )
 
     total_cost = (
-        conversation_context
+        state.conversation_context
         .calculate_total_cost()
     )
 
     last_response_time = (
-        conversation_context.last_response_time
+        state.conversation_context.last_response_time
     )
 
     try:
         current_context_tokens = (
-            conversation_context
+            state.conversation_context
             .get_current_context_tokens()
         )
 
@@ -2116,7 +2881,7 @@ def build_page():
 
     message_count = sum(
         1
-        for message in chat_history
+        for message in state.chat_history
         if (
             isinstance(message, dict)
             and message.get("role")
@@ -2125,12 +2890,15 @@ def build_page():
     )
 
     return PAGE_TEMPLATE.substitute(
-        conversations_html=render_sidebar(),
+        current_email=escape(
+            state.email
+        ),
+        conversations_html=render_sidebar(state),
         conversation_title=escape(
-            conversation_title
+            state.conversation_title
             or DEFAULT_CONVERSATION_TITLE
         ),
-        messages_html=render_chat_history(),
+        messages_html=render_chat_history(state),
         message_count=message_count,
         input_tokens=input_tokens,
         output_tokens=output_tokens,
@@ -2154,6 +2922,45 @@ def build_page():
 # ---------------------------------------------------------
 
 class Handler(BaseHTTPRequestHandler):
+
+    def get_email(self):
+        """
+        Reads the logged-in user's email from the request's
+        Cookie header. Returns "" if not logged in.
+        """
+
+        cookie_header = self.headers.get(
+            "Cookie",
+            ""
+        )
+
+        for part in cookie_header.split(";"):
+            name, _, value = part.strip().partition("=")
+
+            if name == EMAIL_COOKIE:
+                return unquote(value).strip()
+
+        return ""
+
+    def set_email_cookie(self, email):
+        """
+        Queues a Set-Cookie header, sent on the next
+        redirect_to() call.
+        """
+
+        self._pending_set_cookie = (
+            f"{EMAIL_COOKIE}={quote(email)}; "
+            "Path=/; HttpOnly; SameSite=Lax"
+        )
+
+    def clear_email_cookie(self):
+        """
+        Queues removal of the email cookie (logout).
+        """
+
+        self._pending_set_cookie = (
+            f"{EMAIL_COOKIE}=; Path=/; Max-Age=0"
+        )
 
     def send_html(
         self,
@@ -2196,14 +3003,15 @@ class Handler(BaseHTTPRequestHandler):
         )
 
     def send_export(
-        self
+        self,
+        state
     ):
         """
-        Sends the active conversation's history as a
+        Sends state's active conversation's history as a
         downloadable JSON file.
         """
 
-        export_data = build_export_data()
+        export_data = build_export_data(state)
 
         export_json = json.dumps(
             export_data,
@@ -2220,7 +3028,7 @@ class Handler(BaseHTTPRequestHandler):
             if character.isalnum()
             else "_"
             for character in (
-                conversation_title
+                state.conversation_title
                 or "conversatie"
             )
         ).strip("_") or "conversatie"
@@ -2250,6 +3058,37 @@ class Handler(BaseHTTPRequestHandler):
             export_json
         )
 
+    def redirect_to(
+        self,
+        location
+    ):
+        """
+        Redirects the browser to the given path, sending
+        along any cookie queued by set_email_cookie()
+        or clear_email_cookie().
+        """
+
+        self.send_response(303)
+
+        self.send_header(
+            "Location",
+            location
+        )
+
+        pending_cookie = getattr(
+            self,
+            "_pending_set_cookie",
+            None
+        )
+
+        if pending_cookie:
+            self.send_header(
+                "Set-Cookie",
+                pending_cookie
+            )
+
+        self.end_headers()
+
     def redirect_to_home(
         self
     ):
@@ -2260,14 +3099,31 @@ class Handler(BaseHTTPRequestHandler):
         resend the last message.
         """
 
-        self.send_response(303)
+        self.redirect_to("/")
 
-        self.send_header(
-            "Location",
-            "/"
+    def log_message(self, format, *args):
+        """
+        Routes request logs (e.g. "GET /path HTTP/1.1" 200 -)
+        through the app's logger instead of the default
+        http.server behavior of writing directly to stderr,
+        so they get the same colored console output (and land
+        in app.log) as the rest of the app's logging.
+
+        Control characters are stripped the same way the
+        default implementation does it, since the request
+        line comes straight from the client and could
+        otherwise inject escape codes or fake log lines.
+        """
+
+        message = (format % args).translate(
+            self._control_char_table
         )
 
-        self.end_headers()
+        logger.info(
+            "%s - %s",
+            self.address_string(),
+            message
+        )
 
     def do_GET(
         self
@@ -2289,8 +3145,27 @@ class Handler(BaseHTTPRequestHandler):
             self.end_headers()
             return
 
+        if request_path == "/login":
+            self.send_html(
+                build_login_page()
+            )
+            return
+
+        if request_path == "/logout":
+            self.clear_email_cookie()
+            self.redirect_to("/login")
+            return
+
+        email = self.get_email()
+
+        if not email:
+            self.redirect_to("/login")
+            return
+
+        state = get_user_state(email)
+
         if request_path == "/export":
-            self.send_export()
+            self.send_export(state)
             return
 
         if request_path != "/":
@@ -2300,7 +3175,7 @@ class Handler(BaseHTTPRequestHandler):
             )
             return
 
-        html = build_page()
+        html = build_page(state)
 
         self.send_html(
             html
@@ -2342,6 +3217,7 @@ class Handler(BaseHTTPRequestHandler):
         """
         Routes POST requests:
 
+        - /login: logs in with just an email address, no password;
         - /new: creates a new conversation;
         - /switch: switches to an existing conversation;
         - /delete: deletes an existing conversation;
@@ -2355,8 +3231,41 @@ class Handler(BaseHTTPRequestHandler):
             self.path
         ).path
 
+        if request_path == "/login":
+            form_data = self.read_form_data()
+
+            # Normalized so "Ana@Exemplu.com" and
+            # "ana@exemplu.com" are treated as the same person.
+            email = form_data.get(
+                "email",
+                [""]
+            )[0].strip()[:254].lower()
+
+            if not is_valid_email(email):
+                self.send_html(
+                    build_login_page(show_error=True)
+                )
+                return
+
+            logger.info(
+                "Utilizator autentificat: %s",
+                email
+            )
+
+            self.set_email_cookie(email)
+            self.redirect_to_home()
+            return
+
+        email = self.get_email()
+
+        if not email:
+            self.redirect_to("/login")
+            return
+
+        state = get_user_state(email)
+
         if request_path == "/new":
-            create_new_conversation()
+            create_new_conversation(state)
             self.redirect_to_home()
             return
 
@@ -2370,6 +3279,7 @@ class Handler(BaseHTTPRequestHandler):
 
             if target_session_id:
                 switch_conversation(
+                    state,
                     target_session_id
                 )
 
@@ -2386,6 +3296,7 @@ class Handler(BaseHTTPRequestHandler):
 
             if target_session_id:
                 delete_conversation(
+                    state,
                     target_session_id
                 )
 
@@ -2402,6 +3313,7 @@ class Handler(BaseHTTPRequestHandler):
 
             if raw_json.strip():
                 import_conversation_from_json(
+                    state,
                     raw_json
                 )
 
@@ -2426,17 +3338,17 @@ class Handler(BaseHTTPRequestHandler):
             self.redirect_to_home()
             return
 
-        global conversation_title
+        logger.info(
+            "Mesaj trimis de utilizatorul: %s",
+            email
+        )
 
-        # Automatically generate the conversation title from
-        # the user's first message, without an extra call
-        # to the model.
-        if not chat_history:
-            conversation_title = build_conversation_title(
-                user_message
-            )
+        # Whether this is the first exchange of the
+        # conversation, decided before the user's message
+        # is appended below.
+        is_first_exchange = not state.chat_history
 
-        chat_history.append({
+        state.chat_history.append({
             "role": "user",
             "content": user_message
         })
@@ -2449,7 +3361,7 @@ class Handler(BaseHTTPRequestHandler):
             # 3. calls the necessary tools;
             # 4. generates the response;
             # 5. updates tokens and cost.
-            ai_response = agent.process_message(
+            ai_response = state.agent.process_message(
                 user_message
             )
 
@@ -2473,12 +3385,22 @@ class Handler(BaseHTTPRequestHandler):
                 ai_response
             )
 
-        chat_history.append({
+        state.chat_history.append({
             "role": "assistant",
             "content": ai_response
         })
 
-        save_current_session()
+        # Generate the conversation title once, from the
+        # opening exchange, with a short extra call to the
+        # model - a real summary instead of just the first
+        # words of the user's message.
+        if is_first_exchange:
+            state.conversation_title = generate_conversation_title(
+                user_message,
+                ai_response
+            )
+
+        state.save()
 
         # Redirect after POST.
         #
@@ -2517,11 +3439,6 @@ def run_server():
         "Server pornit la http://localhost:8000"
     )
 
-    logger.info(
-        "Fișier sesiune: %s",
-        session_manager.get_session_path()
-    )
-
     try:
         server.serve_forever()
 
@@ -2531,9 +3448,10 @@ def run_server():
         )
 
     finally:
-        # Save one more time before
-        # the server shuts down.
-        save_current_session()
+        # Save every logged-in user's active conversation
+        # one more time before the server shuts down.
+        for state in user_states.values():
+            state.save()
 
         server.server_close()
 

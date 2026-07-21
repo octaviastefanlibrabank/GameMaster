@@ -75,6 +75,7 @@ Then open `http://localhost:8000` in a browser.
 
 - **Conversation persistence** — every conversation is automatically saved to `sessions/session_<id>.json`.
 - **Multiple conversations** — the web interface lets you create and switch between conversations, listed in a sidebar.
+- **One history per person** — each logged-in email address has its own set of conversations; nobody sees or affects another user's history. Login is email-only, without a password.
 - **Interactive menu** — a dropdown menu in the web header groups the export and import actions.
 - **Export / import** — a conversation's history can be downloaded as JSON and re-imported later (web interface).
 - **Tools available to the agent**: `dice_roll`, `coin_flip`, `resolve_action`, `lucky_number`, `game_guide_lookup` (Wikipedia search).

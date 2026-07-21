@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "session_id": "2666f110-cfcc-4f34-856a-b8e0a7ef0b0a",
+  "owner": "calin@yahoo.com",
+  "title": "Conversație nouă",
+  "created_at": "2026-07-21T09:32:36.581285+00:00",
+  "updated_at": "2026-07-21T09:32:36.581296+00:00",
+  "context_messages": [],
+  "chat_history": [],
+  "metrics": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "compression_count": 0,
+    "last_response_time": 0.0,
+    "total_response_time": 0.0,
+    "response_count": 0
+  }
+}

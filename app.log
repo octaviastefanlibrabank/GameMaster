@@ -179,3 +179,228 @@
 2026-07-20 14:59:08 | INFO     | __main__ | Generez embedding 82/83
 2026-07-20 14:59:11 | INFO     | __main__ | Generez embedding 83/83
 2026-07-20 14:59:14 | INFO     | __main__ | Embeddings au fost salvate în: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\embeddings.json
+2026-07-21 09:24:24 | INFO     | conversation_context | Tokeni System Prompt: 4554
+2026-07-21 09:24:24 | INFO     | session_manager | Sesiune încărcată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_8e7abc4b-f1b3-4735-b3c7-a419b10d111c.json | mesaje de context restaurate: 26 | mesaje vizibile restaurate: 12
+2026-07-21 09:24:24 | INFO     | __main__ | Server pornit la http://localhost:8000
+2026-07-21 09:24:24 | INFO     | __main__ | Fișier sesiune: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_8e7abc4b-f1b3-4735-b3c7-a419b10d111c.json
+2026-07-21 09:53:46 | INFO     | conversation_context | Tokeni System Prompt: 4554
+2026-07-21 09:53:46 | INFO     | session_manager | Sesiune încărcată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_8e7abc4b-f1b3-4735-b3c7-a419b10d111c.json | mesaje de context restaurate: 26 | mesaje vizibile restaurate: 12
+2026-07-21 09:53:46 | INFO     | __main__ | Server pornit la http://localhost:8000
+2026-07-21 09:53:46 | INFO     | __main__ | Fișier sesiune: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_8e7abc4b-f1b3-4735-b3c7-a419b10d111c.json
+2026-07-21 09:54:16 | INFO     | agent | Chunk-uri găsite inițial: 3 | injectate: 3 | tokeni folosiți: 222
+2026-07-21 09:54:24 | INFO     | agent | Total input tokens: 105214 | output tokens: 1355 | cost estimat: 0.223978
+2026-07-21 09:54:24 | INFO     | agent | Timp de răspuns: 14.768s
+2026-07-21 09:54:24 | INFO     | session_manager | Sesiune salvată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_8e7abc4b-f1b3-4735-b3c7-a419b10d111c.json
+2026-07-21 09:55:02 | INFO     | session_manager | Sesiune salvată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_8e7abc4b-f1b3-4735-b3c7-a419b10d111c.json
+2026-07-21 09:55:02 | INFO     | conversation_context | Tokeni System Prompt: 4554
+2026-07-21 09:55:02 | INFO     | session_manager | Sesiune salvată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_1f07c821-e73e-4e0e-b9e1-4ca2b69cb789.json
+2026-07-21 09:55:13 | INFO     | agent | Chunk-uri găsite inițial: 3 | injectate: 3 | tokeni folosiți: 237
+2026-07-21 09:55:15 | INFO     | agent | TOOL APELAT: game_guide_lookup cu argumentele: {'request_type': 'how_to_play', 'game_name': 'League of Legends', 'term': ''}
+2026-07-21 09:55:16 | INFO     | agent | REZULTAT TOOL 'game_guide_lookup': {'found': True, 'game_name': 'League of Legends', 'request_type': 'how_to_play', 'source_title': 'League of Legends', 'source_url': 'https://en.wikipedia.org/wiki/League_of_Legends', 'source_text': 'League of Legends (LoL), commonly referred to as League, is a multiplayer online battle arena video game developed and published by Riot Games. Inspired by Defense of the Ancients, a custom map for Warcraft III, Riot\'s founders sought to develop a stand-alone game in the same genre. Since its release in October 2009, League has been free-to-play and is monetized through purchasable character customization. The game is available for Windows and macOS.\nIn the game\'s main mode, Summoner\'s Rift, two teams of five players battle in player-versus-player combat. Each player controls a character, known as a "champion", with unique abilities and styles of play. During a match, champions become more powerful by collecting experience points, earning gold, and purchasing items to defeat the opposing team. Teams defend their base and win by pushing toward the enemy base and destroying a large structure within it, the "Nexus".\nLeague of Legends has received generally favorable reviews, which have highlighted its accessibility, character designs, and production value. The game\'s long lifespan has resulted in a critical reappraisal, with reviews trending favorably; it is widely considered one of the greatest video games ever made. However, rude and abusive in-game player behavior, criticized since the game\'s early days, persists despite Riot\'s attempts to fix the problem. In 2019, League regularly peaked at eight million concurrent players, and its popularity has led to tie-ins such as music, comic books, short stories, and the animated series Arcane. Its success has spawned several spin-off video games, including a mobile version, a digital collectible card game, and a turn-based role-playing game, among others. An MMORPG based on the property is in development.\nLeague of Legends is the world\'s largest esport, with an international competitive scene consisting of multiple regional leagues which culminates in an annual League of Legends World Championship. The 2019 event registered over 100 million unique viewers, peaking at a concurrent viewership of 44 million during the finals. Domestic and international events have been broadcast on livestreaming websites such as Twitch, Yo', 'answer_guidance': "Answer in the user's language. Explain clearly how the game is played. Start with the main objective, then explain the players or teams, the controlled character, basic progression and how the game is won. Keep the answer concise and beginner-friendly. Use only source-supported information. Do not mention internal tool names. Mention the Wikipedia source once at the end."}
+2026-07-21 09:55:29 | INFO     | agent | Total input tokens: 11935 | output tokens: 306 | cost estimat: 0.026930
+2026-07-21 09:55:29 | INFO     | agent | Timp de răspuns: 18.352s
+2026-07-21 09:55:29 | INFO     | session_manager | Sesiune salvată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_1f07c821-e73e-4e0e-b9e1-4ca2b69cb789.json
+2026-07-21 09:57:04 | INFO     | session_manager | Sesiune salvată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_1f07c821-e73e-4e0e-b9e1-4ca2b69cb789.json
+2026-07-21 09:57:04 | INFO     | conversation_context | Tokeni System Prompt: 4554
+2026-07-21 09:57:04 | INFO     | session_manager | Sesiune încărcată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_7d31d0f8-1ee9-470a-89a2-2daaa491ebdf.json | mesaje de context restaurate: 16 | mesaje vizibile restaurate: 8
+2026-07-21 09:57:12 | INFO     | session_manager | Sesiune salvată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_7d31d0f8-1ee9-470a-89a2-2daaa491ebdf.json
+2026-07-21 09:57:12 | INFO     | conversation_context | Tokeni System Prompt: 4554
+2026-07-21 09:57:12 | INFO     | session_manager | Sesiune încărcată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_8e7abc4b-f1b3-4735-b3c7-a419b10d111c.json | mesaje de context restaurate: 28 | mesaje vizibile restaurate: 14
+2026-07-21 09:57:16 | INFO     | session_manager | Sesiune salvată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_8e7abc4b-f1b3-4735-b3c7-a419b10d111c.json
+2026-07-21 09:57:16 | INFO     | conversation_context | Tokeni System Prompt: 4554
+2026-07-21 09:57:16 | INFO     | session_manager | Sesiune încărcată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_1dc64866-c2db-4e60-bd16-fbeaf2b5b4bc.json | mesaje de context restaurate: 6 | mesaje vizibile restaurate: 4
+2026-07-21 09:57:21 | INFO     | session_manager | Sesiune salvată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_1dc64866-c2db-4e60-bd16-fbeaf2b5b4bc.json
+2026-07-21 09:57:21 | INFO     | conversation_context | Tokeni System Prompt: 4554
+2026-07-21 09:57:21 | INFO     | session_manager | Sesiune încărcată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_8e7abc4b-f1b3-4735-b3c7-a419b10d111c.json | mesaje de context restaurate: 28 | mesaje vizibile restaurate: 14
+2026-07-21 09:57:28 | INFO     | __main__ | Conversație ștearsă: 8e7abc4b-f1b3-4735-b3c7-a419b10d111c
+2026-07-21 09:57:28 | INFO     | conversation_context | Tokeni System Prompt: 4554
+2026-07-21 09:57:28 | INFO     | session_manager | Sesiune încărcată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_1dc64866-c2db-4e60-bd16-fbeaf2b5b4bc.json | mesaje de context restaurate: 6 | mesaje vizibile restaurate: 4
+2026-07-21 10:08:35 | INFO     | test | mesaj info verde
+2026-07-21 10:08:35 | WARNING  | test | mesaj warning galben
+2026-07-21 10:08:35 | ERROR    | test | mesaj eroare rosu
+2026-07-21 10:09:01 | INFO     | conversation_context | Tokeni System Prompt: 4554
+2026-07-21 10:09:01 | INFO     | session_manager | Sesiune încărcată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_1dc64866-c2db-4e60-bd16-fbeaf2b5b4bc.json | mesaje de context restaurate: 6 | mesaje vizibile restaurate: 4
+2026-07-21 10:09:01 | INFO     | __main__ | Server pornit la http://localhost:8000
+2026-07-21 10:09:01 | INFO     | __main__ | Fișier sesiune: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_1dc64866-c2db-4e60-bd16-fbeaf2b5b4bc.json
+2026-07-21 10:11:09 | INFO     | test | mesaj info verde
+2026-07-21 10:11:09 | WARNING  | test | mesaj warning galben
+2026-07-21 10:11:09 | ERROR    | test | mesaj eroare rosu
+2026-07-21 10:11:22 | INFO     | conversation_context | Tokeni System Prompt: 4554
+2026-07-21 10:11:22 | INFO     | session_manager | Sesiune încărcată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_1dc64866-c2db-4e60-bd16-fbeaf2b5b4bc.json | mesaje de context restaurate: 6 | mesaje vizibile restaurate: 4
+2026-07-21 10:11:22 | INFO     | __main__ | Server pornit la http://localhost:8000
+2026-07-21 10:11:22 | INFO     | __main__ | Fișier sesiune: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_1dc64866-c2db-4e60-bd16-fbeaf2b5b4bc.json
+2026-07-21 10:14:09 | INFO     | conversation_context | Tokeni System Prompt: 4554
+2026-07-21 10:14:09 | INFO     | session_manager | Sesiune încărcată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_1dc64866-c2db-4e60-bd16-fbeaf2b5b4bc.json | mesaje de context restaurate: 6 | mesaje vizibile restaurate: 4
+2026-07-21 10:14:09 | INFO     | __main__ | Server pornit la http://localhost:8000
+2026-07-21 10:14:10 | INFO     | __main__ | Fișier sesiune: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_1dc64866-c2db-4e60-bd16-fbeaf2b5b4bc.json
+2026-07-21 10:19:36 | INFO     | conversation_context | Tokeni System Prompt: 4684
+2026-07-21 10:19:36 | INFO     | session_manager | Sesiune încărcată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_1dc64866-c2db-4e60-bd16-fbeaf2b5b4bc.json | mesaje de context restaurate: 6 | mesaje vizibile restaurate: 4
+2026-07-21 10:19:36 | INFO     | __main__ | Server pornit la http://localhost:8000
+2026-07-21 10:19:36 | INFO     | __main__ | Fișier sesiune: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_1dc64866-c2db-4e60-bd16-fbeaf2b5b4bc.json
+2026-07-21 10:19:49 | INFO     | session_manager | Sesiune salvată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_1dc64866-c2db-4e60-bd16-fbeaf2b5b4bc.json
+2026-07-21 10:19:49 | INFO     | conversation_context | Tokeni System Prompt: 4684
+2026-07-21 10:19:49 | INFO     | session_manager | Sesiune salvată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_db091314-6f1e-4121-9715-acde403764c8.json
+2026-07-21 10:20:02 | INFO     | agent | Chunk-uri găsite inițial: 0 | injectate: 0 | tokeni folosiți: 0
+2026-07-21 10:20:02 | INFO     | agent | FALLBACK RETRIEVAL ACTIVAT: Nu există chunk-uri suficient de relevante.
+2026-07-21 10:20:13 | INFO     | agent | Total input tokens: 5503 | output tokens: 157 | cost estimat: 0.012576
+2026-07-21 10:20:13 | INFO     | agent | Timp de răspuns: 17.177s
+2026-07-21 10:20:13 | INFO     | session_manager | Sesiune salvată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_db091314-6f1e-4121-9715-acde403764c8.json
+2026-07-21 10:25:17 | INFO     | conversation_context | Tokeni System Prompt: 4684
+2026-07-21 10:25:17 | INFO     | session_manager | Sesiune încărcată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_db091314-6f1e-4121-9715-acde403764c8.json | mesaje de context restaurate: 2 | mesaje vizibile restaurate: 2
+2026-07-21 10:25:17 | INFO     | __main__ | Server pornit la http://localhost:8000
+2026-07-21 10:25:17 | INFO     | __main__ | Fișier sesiune: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_db091314-6f1e-4121-9715-acde403764c8.json
+2026-07-21 10:25:52 | INFO     | agent | Chunk-uri găsite inițial: 3 | injectate: 3 | tokeni folosiți: 215
+2026-07-21 10:25:55 | INFO     | agent | TOOL APELAT: game_guide_lookup cu argumentele: {'request_type': 'overview', 'game_name': 'Metin2'}
+2026-07-21 10:25:56 | INFO     | agent | REZULTAT TOOL 'game_guide_lookup': {'found': True, 'game_name': 'Metin2', 'request_type': 'overview', 'source_title': 'Metin2', 'source_url': 'https://en.wikipedia.org/wiki/Metin2', 'source_text': 'Metin2 is a massively multiplayer online role-playing game (MMORPG) developed by Ymir Entertainment and first released in South Korea in 2004. The game is published in Europe and other regions by Gameforge. It is known for its action-oriented combat system, open-world player interaction, and long-term live service support.\nSince its release, Metin2 has maintained an active international player base and continues to receive regular updates, expansions, and seasonal in-game events.', 'answer_guidance': "Answer in the user's language. Give a concise overview in at most 6 short sentences. Explain what type of game it is and its main objective. Use only source-supported information. Do not copy the source word for word. Mention the Wikipedia source once at the end."}
+2026-07-21 10:26:00 | INFO     | agent | Total input tokens: 17669 | output tokens: 353 | cost estimat: 0.038868
+2026-07-21 10:26:00 | INFO     | agent | Timp de răspuns: 11.573s
+2026-07-21 10:26:00 | INFO     | session_manager | Sesiune salvată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_db091314-6f1e-4121-9715-acde403764c8.json
+2026-07-21 10:26:03 | INFO     | session_manager | Sesiune salvată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_db091314-6f1e-4121-9715-acde403764c8.json
+2026-07-21 10:26:03 | INFO     | conversation_context | Tokeni System Prompt: 4684
+2026-07-21 10:26:03 | INFO     | session_manager | Sesiune salvată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_674ea113-277f-49b9-a0fa-66a2439be680.json
+2026-07-21 10:26:14 | INFO     | agent | Chunk-uri găsite inițial: 3 | injectate: 3 | tokeni folosiți: 237
+2026-07-21 10:26:17 | ERROR    | llm_client | Eroare LLM: cererea trimisă către model este invalidă. Detalii: Error code: 400 - {'error': {'message': "The response was filtered due to the prompt triggering Azure OpenAI's content management policy. Please modify your prompt and retry. To learn more about our content filtering policies please read our documentation: https://go.microsoft.com/fwlink/?linkid=2198766", 'type': None, 'param': 'prompt', 'code': 'content_filter', 'status': 400, 'innererror': {'code': 'ResponsibleAIPolicyViolation', 'content_filter_result': {'hate': {'filtered': False, 'severity': 'safe'}, 'jailbreak': {'detected': False, 'filtered': False}, 'self_harm': {'filtered': False, 'severity': 'safe'}, 'sexual': {'filtered': True, 'severity': 'medium'}, 'violence': {'filtered': False, 'severity': 'safe'}}}}}
+2026-07-21 10:26:17 | INFO     | agent | Total input tokens: 5756 | output tokens: 24 | cost estimat: 0.011752
+2026-07-21 10:26:17 | INFO     | agent | Timp de răspuns: 5.471s
+2026-07-21 10:26:17 | INFO     | session_manager | Sesiune salvată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_674ea113-277f-49b9-a0fa-66a2439be680.json
+2026-07-21 10:27:50 | INFO     | conversation_context | Tokeni System Prompt: 4684
+2026-07-21 10:27:50 | INFO     | session_manager | Sesiune încărcată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_674ea113-277f-49b9-a0fa-66a2439be680.json | mesaje de context restaurate: 2 | mesaje vizibile restaurate: 2
+2026-07-21 10:27:50 | INFO     | __main__ | Server pornit la http://localhost:8000
+2026-07-21 10:27:50 | INFO     | __main__ | Fișier sesiune: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_674ea113-277f-49b9-a0fa-66a2439be680.json
+2026-07-21 10:28:45 | INFO     | conversation_context | Tokeni System Prompt: 4684
+2026-07-21 10:28:45 | INFO     | session_manager | Sesiune încărcată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_674ea113-277f-49b9-a0fa-66a2439be680.json | mesaje de context restaurate: 2 | mesaje vizibile restaurate: 2
+2026-07-21 10:28:45 | INFO     | __main__ | Server pornit la http://localhost:8000
+2026-07-21 10:28:45 | INFO     | __main__ | Fișier sesiune: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_674ea113-277f-49b9-a0fa-66a2439be680.json
+2026-07-21 10:31:50 | INFO     | conversation_context | Tokeni System Prompt: 4684
+2026-07-21 10:31:50 | INFO     | session_manager | Sesiune încărcată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_674ea113-277f-49b9-a0fa-66a2439be680.json | mesaje de context restaurate: 2 | mesaje vizibile restaurate: 2
+2026-07-21 10:31:50 | INFO     | __main__ | Server pornit la http://localhost:8000
+2026-07-21 10:31:50 | INFO     | __main__ | Fișier sesiune: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_674ea113-277f-49b9-a0fa-66a2439be680.json
+2026-07-21 10:33:48 | INFO     | conversation_context | Tokeni System Prompt: 4684
+2026-07-21 10:33:48 | INFO     | session_manager | Sesiune încărcată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_674ea113-277f-49b9-a0fa-66a2439be680.json | mesaje de context restaurate: 2 | mesaje vizibile restaurate: 2
+2026-07-21 10:33:48 | INFO     | __main__ | Server pornit la http://localhost:8000
+2026-07-21 10:33:48 | INFO     | __main__ | Fișier sesiune: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_674ea113-277f-49b9-a0fa-66a2439be680.json
+2026-07-21 10:34:05 | INFO     | agent | Chunk-uri găsite inițial: 3 | injectate: 3 | tokeni folosiți: 237
+2026-07-21 10:34:09 | ERROR    | llm_client | Eroare LLM: cererea trimisă către model este invalidă. Detalii: Error code: 400 - {'error': {'message': "The response was filtered due to the prompt triggering Azure OpenAI's content management policy. Please modify your prompt and retry. To learn more about our content filtering policies please read our documentation: https://go.microsoft.com/fwlink/?linkid=2198766", 'type': None, 'param': 'prompt', 'code': 'content_filter', 'status': 400, 'innererror': {'code': 'ResponsibleAIPolicyViolation', 'content_filter_result': {'hate': {'filtered': False, 'severity': 'safe'}, 'jailbreak': {'detected': False, 'filtered': False}, 'self_harm': {'filtered': False, 'severity': 'safe'}, 'sexual': {'filtered': True, 'severity': 'medium'}, 'violence': {'filtered': False, 'severity': 'safe'}}}}}
+2026-07-21 10:34:09 | INFO     | agent | Total input tokens: 11564 | output tokens: 48 | cost estimat: 0.023608
+2026-07-21 10:34:09 | INFO     | agent | Timp de răspuns: 9.631s
+2026-07-21 10:34:09 | INFO     | session_manager | Sesiune salvată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_674ea113-277f-49b9-a0fa-66a2439be680.json
+2026-07-21 10:34:18 | INFO     | agent | Chunk-uri găsite inițial: 3 | injectate: 3 | tokeni folosiți: 217
+2026-07-21 10:34:22 | INFO     | agent | TOOL APELAT: game_guide_lookup cu argumentele: {'request_type': 'how_to_play', 'game_name': 'Metin2', 'term': ''}
+2026-07-21 10:34:22 | INFO     | agent | REZULTAT TOOL 'game_guide_lookup': {'found': True, 'game_name': 'Metin2', 'request_type': 'how_to_play', 'source_title': 'Metin2', 'source_url': 'https://en.wikipedia.org/wiki/Metin2', 'source_text': 'Metin2 is a massively multiplayer online role-playing game (MMORPG) developed by Ymir Entertainment and first released in South Korea in 2004. The game is published in Europe and other regions by Gameforge. It is known for its action-oriented combat system, open-world player interaction, and long-term live service support.\nSince its release, Metin2 has maintained an active international player base and continues to receive regular updates, expansions, and seasonal in-game events.', 'answer_guidance': "Answer in the user's language. Explain clearly how the game is played. Start with the main objective, then explain the players or teams, the controlled character, basic progression and how the game is won. Keep the answer concise and beginner-friendly. Use only source-supported information. Do not mention internal tool names. Mention the Wikipedia source once at the end."}
+2026-07-21 10:34:26 | INFO     | agent | Total input tokens: 23581 | output tokens: 323 | cost estimat: 0.050392
+2026-07-21 10:34:26 | INFO     | agent | Timp de răspuns: 9.748s
+2026-07-21 10:34:26 | INFO     | session_manager | Sesiune salvată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_674ea113-277f-49b9-a0fa-66a2439be680.json
+2026-07-21 10:34:53 | INFO     | conversation_context | Tokeni System Prompt: 4684
+2026-07-21 10:34:53 | INFO     | session_manager | Sesiune încărcată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_674ea113-277f-49b9-a0fa-66a2439be680.json | mesaje de context restaurate: 8 | mesaje vizibile restaurate: 6
+2026-07-21 10:34:53 | INFO     | __main__ | Server pornit la http://localhost:8000
+2026-07-21 10:34:53 | INFO     | __main__ | Fișier sesiune: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_674ea113-277f-49b9-a0fa-66a2439be680.json
+2026-07-21 10:35:32 | INFO     | __main__ | Conversație ștearsă: 674ea113-277f-49b9-a0fa-66a2439be680
+2026-07-21 10:35:32 | INFO     | conversation_context | Tokeni System Prompt: 4684
+2026-07-21 10:35:32 | INFO     | session_manager | Sesiune încărcată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_db091314-6f1e-4121-9715-acde403764c8.json | mesaje de context restaurate: 6 | mesaje vizibile restaurate: 4
+2026-07-21 10:35:34 | INFO     | session_manager | Sesiune salvată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_db091314-6f1e-4121-9715-acde403764c8.json
+2026-07-21 10:35:34 | INFO     | conversation_context | Tokeni System Prompt: 4684
+2026-07-21 10:35:34 | INFO     | session_manager | Sesiune salvată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_36182587-cbb7-46a3-90d0-65a5605c1366.json
+2026-07-21 10:35:49 | INFO     | agent | Chunk-uri găsite inițial: 3 | injectate: 3 | tokeni folosiți: 233
+2026-07-21 10:35:54 | INFO     | agent | TOOL APELAT: game_guide_lookup cu argumentele: {'request_type': 'how_to_play', 'game_name': 'Counter-Strike', 'term': ''}
+2026-07-21 10:35:55 | INFO     | agent | REZULTAT TOOL 'game_guide_lookup': {'found': True, 'game_name': 'Counter-Strike', 'request_type': 'how_to_play', 'source_title': 'Counter-Strike', 'source_url': 'https://en.wikipedia.org/wiki/Counter-Strike', 'source_text': "Counter-Strike (CS) is a series of multiplayer tactical first-person shooter video games, in which opposing teams attempt to complete various objectives. The series began on Windows in 1999 with the release of the first game, Counter-Strike. It was initially released as a mod for Half-Life that was designed by Minh Le and Jess Cliffe before the rights to the mod's intellectual property were acquired by Valve, the developers of Half-Life, who then turned Counter-Strike into a retail product released in 2000.\nThe original Counter-Strike was followed by Counter-Strike: Condition Zero, developed by Turtle Rock Studios and released in March 2004. A previous version of Condition Zero that was developed by Ritual Entertainment was released alongside it as Condition Zero: Deleted Scenes. Eight months later, Valve released Counter-Strike: Source, a remake of the original Counter-Strike and the first in the series to run on Valve's then-newly created Source engine. The fourth game in the main series, Counter-Strike: Global Offensive, was released by Valve in 2012 for Windows, OS X, Xbox 360, and PlayStation 3. Hidden Path Entertainment, who worked on Counter-Strike: Source post-release, helped to develop the game alongside Valve. Counter-Strike 2 was announced in March 2023 and publicly released on September 27, 2023, as a replacement for Global Offensive.\nThere have been several third-party spin-off titles created for Asian markets over the years. These include the Counter-Strike Online series, Counter-Strike Neo, and Counter-Strike Nexon: Studio.", 'answer_guidance': "Answer in the user's language. Explain clearly how the game is played. Start with the main objective, then explain the players or teams, the controlled character, basic progression and how the game is won. Keep the answer concise and beginner-friendly. Use only source-supported information. Do not mention internal tool names. Mention the Wikipedia source once at the end."}
+2026-07-21 10:36:01 | INFO     | agent | Total input tokens: 12087 | output tokens: 635 | cost estimat: 0.030524
+2026-07-21 10:36:01 | INFO     | agent | Timp de răspuns: 13.934s
+2026-07-21 10:36:01 | INFO     | session_manager | Sesiune salvată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_36182587-cbb7-46a3-90d0-65a5605c1366.json
+2026-07-21 10:36:11 | INFO     | session_manager | Sesiune salvată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_36182587-cbb7-46a3-90d0-65a5605c1366.json
+2026-07-21 10:36:11 | INFO     | conversation_context | Tokeni System Prompt: 4684
+2026-07-21 10:36:11 | INFO     | session_manager | Sesiune încărcată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_db091314-6f1e-4121-9715-acde403764c8.json | mesaje de context restaurate: 6 | mesaje vizibile restaurate: 4
+2026-07-21 10:36:22 | INFO     | session_manager | Sesiune salvată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_db091314-6f1e-4121-9715-acde403764c8.json
+2026-07-21 10:36:22 | INFO     | conversation_context | Tokeni System Prompt: 4684
+2026-07-21 10:36:22 | INFO     | session_manager | Sesiune încărcată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_36182587-cbb7-46a3-90d0-65a5605c1366.json | mesaje de context restaurate: 4 | mesaje vizibile restaurate: 2
+2026-07-21 11:43:52 | INFO     | test | Acesta e un mesaj de info (ar trebui sa fie verde)
+2026-07-21 11:43:52 | WARNING  | test | Acesta e un warning (galben)
+2026-07-21 11:43:52 | ERROR    | test | Acesta e o eroare (ar trebui sa fie rosie)
+2026-07-21 11:45:51 | INFO     | test | Sesiune salvata: test.json
+2026-07-21 11:45:51 | ERROR    | test | A aparut o eroare
+2026-07-21 11:46:11 | INFO     | conversation_context | Tokeni System Prompt: 4684
+2026-07-21 11:46:11 | INFO     | session_manager | Sesiune încărcată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_36182587-cbb7-46a3-90d0-65a5605c1366.json | mesaje de context restaurate: 4 | mesaje vizibile restaurate: 2
+2026-07-21 11:46:11 | INFO     | __main__ | Server pornit la http://localhost:8000
+2026-07-21 11:46:11 | INFO     | __main__ | Fișier sesiune: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_36182587-cbb7-46a3-90d0-65a5605c1366.json
+2026-07-21 11:54:29 | INFO     | conversation_context | Tokeni System Prompt: 4684
+2026-07-21 11:54:29 | INFO     | session_manager | Sesiune încărcată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_36182587-cbb7-46a3-90d0-65a5605c1366.json | mesaje de context restaurate: 4 | mesaje vizibile restaurate: 2
+2026-07-21 11:54:29 | INFO     | __main__ | Server pornit la http://localhost:8000
+2026-07-21 11:54:29 | INFO     | __main__ | Fișier sesiune: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_36182587-cbb7-46a3-90d0-65a5605c1366.json
+2026-07-21 11:56:41 | INFO     | conversation_context | Tokeni System Prompt: 4684
+2026-07-21 11:56:41 | INFO     | session_manager | Sesiune încărcată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_36182587-cbb7-46a3-90d0-65a5605c1366.json | mesaje de context restaurate: 4 | mesaje vizibile restaurate: 2
+2026-07-21 11:56:41 | INFO     | __main__ | Server pornit la http://localhost:8000
+2026-07-21 11:56:41 | INFO     | __main__ | Fișier sesiune: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_36182587-cbb7-46a3-90d0-65a5605c1366.json
+2026-07-21 11:57:57 | INFO     | __main__ | Utilizator autentificat: octavia
+2026-07-21 11:58:18 | INFO     | __main__ | Utilizator autentificat: calin
+2026-07-21 12:15:46 | INFO     | __main__ | Server pornit la http://localhost:8000
+2026-07-21 12:16:31 | INFO     | __main__ | Utilizator autentificat: calin
+2026-07-21 12:16:32 | INFO     | conversation_context | Tokeni System Prompt: 4684
+2026-07-21 12:16:32 | INFO     | session_manager | Sesiune încărcată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_36182587-cbb7-46a3-90d0-65a5605c1366.json | mesaje de context restaurate: 4 | mesaje vizibile restaurate: 2
+2026-07-21 12:16:34 | INFO     | session_manager | Sesiune salvată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_36182587-cbb7-46a3-90d0-65a5605c1366.json
+2026-07-21 12:16:34 | INFO     | conversation_context | Tokeni System Prompt: 4684
+2026-07-21 12:16:34 | INFO     | session_manager | Sesiune salvată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_9f2bb87d-c88a-4268-9ea5-fc8c995592bc.json
+2026-07-21 12:17:00 | INFO     | __main__ | Mesaj trimis de utilizatorul: calin
+2026-07-21 12:17:06 | INFO     | agent | Chunk-uri găsite inițial: 3 | injectate: 3 | tokeni folosiți: 219
+2026-07-21 12:17:19 | INFO     | agent | Total input tokens: 5737 | output tokens: 126 | cost estimat: 0.012734
+2026-07-21 12:17:19 | INFO     | agent | Timp de răspuns: 18.836s
+2026-07-21 12:17:19 | INFO     | session_manager | Sesiune salvată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_9f2bb87d-c88a-4268-9ea5-fc8c995592bc.json
+2026-07-21 12:17:31 | INFO     | __main__ | Utilizator autentificat: octavia
+2026-07-21 12:17:31 | INFO     | conversation_context | Tokeni System Prompt: 4684
+2026-07-21 12:17:31 | INFO     | session_manager | Nu există încă o sesiune salvată.
+2026-07-21 12:17:31 | INFO     | session_manager | Sesiune salvată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_774eb08e-dcda-4364-ace3-a9472c0f1341.json
+2026-07-21 12:17:39 | INFO     | __main__ | Utilizator autentificat: calin
+2026-07-21 12:30:36 | INFO     | __main__ | Server pornit la http://localhost:8000
+2026-07-21 12:31:03 | INFO     | __main__ | Utilizator autentificat: octavia@yahoo.com
+2026-07-21 12:31:04 | INFO     | conversation_context | Tokeni System Prompt: 4684
+2026-07-21 12:31:04 | INFO     | session_manager | Nu există încă o sesiune salvată.
+2026-07-21 12:31:04 | INFO     | session_manager | Sesiune salvată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_08d206b0-8403-4622-9ca6-f9616ba66051.json
+2026-07-21 12:31:15 | INFO     | __main__ | Mesaj trimis de utilizatorul: octavia@yahoo.com
+2026-07-21 12:31:19 | INFO     | agent | Chunk-uri găsite inițial: 0 | injectate: 0 | tokeni folosiți: 0
+2026-07-21 12:31:19 | INFO     | agent | FALLBACK RETRIEVAL ACTIVAT: Nu există chunk-uri suficient de relevante.
+2026-07-21 12:31:30 | INFO     | agent | Total input tokens: 5505 | output tokens: 92 | cost estimat: 0.011930
+2026-07-21 12:31:30 | INFO     | agent | Timp de răspuns: 14.803s
+2026-07-21 12:31:30 | INFO     | session_manager | Sesiune salvată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_08d206b0-8403-4622-9ca6-f9616ba66051.json
+2026-07-21 12:32:36 | INFO     | __main__ | Utilizator autentificat: calin@yahoo.com
+2026-07-21 12:32:36 | INFO     | conversation_context | Tokeni System Prompt: 4684
+2026-07-21 12:32:36 | INFO     | session_manager | Nu există încă o sesiune salvată.
+2026-07-21 12:32:36 | INFO     | session_manager | Sesiune salvată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_2666f110-cfcc-4f34-856a-b8e0a7ef0b0a.json
+2026-07-21 12:32:42 | INFO     | __main__ | Utilizator autentificat: octavia@yahoo.com
+2026-07-21 12:33:03 | INFO     | __main__ | Utilizator autentificat: octavia@yahoo.com
+2026-07-21 13:31:09 | INFO     | __main__ | Server pornit la http://localhost:8000
+2026-07-21 13:31:17 | INFO     | __main__ | 127.0.0.1 - "GET / HTTP/1.1" 303 -
+2026-07-21 13:31:17 | INFO     | __main__ | 127.0.0.1 - "GET /login HTTP/1.1" 200 -
+2026-07-21 13:31:29 | INFO     | __main__ | Utilizator autentificat: octavia@yahoo.com
+2026-07-21 13:31:29 | INFO     | __main__ | 127.0.0.1 - "POST /login HTTP/1.1" 303 -
+2026-07-21 13:31:30 | INFO     | conversation_context | Tokeni System Prompt: 4684
+2026-07-21 13:31:30 | INFO     | session_manager | Sesiune încărcată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_08d206b0-8403-4622-9ca6-f9616ba66051.json | mesaje de context restaurate: 2 | mesaje vizibile restaurate: 2
+2026-07-21 13:31:30 | INFO     | __main__ | 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-07-21 13:34:44 | INFO     | __main__ | Server pornit la http://localhost:8000
+2026-07-21 13:34:48 | INFO     | conversation_context | Tokeni System Prompt: 4684
+2026-07-21 13:34:48 | INFO     | session_manager | Sesiune încărcată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_08d206b0-8403-4622-9ca6-f9616ba66051.json | mesaje de context restaurate: 2 | mesaje vizibile restaurate: 2
+2026-07-21 13:34:48 | INFO     | __main__ | 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-07-21 13:34:51 | INFO     | session_manager | Sesiune salvată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_08d206b0-8403-4622-9ca6-f9616ba66051.json
+2026-07-21 13:34:51 | INFO     | conversation_context | Tokeni System Prompt: 4684
+2026-07-21 13:34:51 | INFO     | session_manager | Sesiune salvată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_e15080d3-215e-4bdf-aa61-fe4955d71fc3.json
+2026-07-21 13:34:51 | INFO     | __main__ | 127.0.0.1 - "POST /new HTTP/1.1" 303 -
+2026-07-21 13:34:52 | INFO     | __main__ | 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-07-21 13:35:02 | INFO     | __main__ | Mesaj trimis de utilizatorul: octavia@yahoo.com
+2026-07-21 13:35:08 | INFO     | agent | Chunk-uri găsite inițial: 0 | injectate: 0 | tokeni folosiți: 0
+2026-07-21 13:35:08 | INFO     | agent | FALLBACK RETRIEVAL ACTIVAT: Nu există chunk-uri suficient de relevante.
+2026-07-21 13:35:11 | INFO     | agent | TOOL APELAT: game_guide_lookup cu argumentele: {'request_type': 'how_to_play', 'game_name': 'League of Legends', 'term': ''}
+2026-07-21 13:35:12 | INFO     | agent | REZULTAT TOOL 'game_guide_lookup': {'found': True, 'game_name': 'League of Legends', 'request_type': 'how_to_play', 'source_title': 'League of Legends', 'source_url': 'https://en.wikipedia.org/wiki/League_of_Legends', 'source_text': 'League of Legends (LoL), commonly referred to as League, is a multiplayer online battle arena video game developed and published by Riot Games. Inspired by Defense of the Ancients, a custom map for Warcraft III, Riot\'s founders sought to develop a stand-alone game in the same genre. Since its release in October 2009, League has been free-to-play and is monetized through purchasable character customization. The game is available for Windows and macOS.\nIn the game\'s main mode, Summoner\'s Rift, two teams of five players battle in player-versus-player combat. Each player controls a character, known as a "champion", with unique abilities and styles of play. During a match, champions become more powerful by collecting experience points, earning gold, and purchasing items to defeat the opposing team. Teams defend their base and win by pushing toward the enemy base and destroying a large structure within it, the "Nexus".\nLeague of Legends has received generally favorable reviews, which have highlighted its accessibility, character designs, and production value. The game\'s long lifespan has resulted in a critical reappraisal, with reviews trending favorably; it is widely considered one of the greatest video games ever made. However, rude and abusive in-game player behavior, criticized since the game\'s early days, persists despite Riot\'s attempts to fix the problem. In 2019, League regularly peaked at eight million concurrent players, and its popularity has led to tie-ins such as music, comic books, short stories, and the animated series Arcane. Its success has spawned several spin-off video games, including a mobile version, a digital collectible card game, and a turn-based role-playing game, among others. An MMORPG based on the property is in development.\nLeague of Legends is the world\'s largest esport, with an international competitive scene consisting of multiple regional leagues which culminates in an annual League of Legends World Championship. The 2019 event registered over 100 million unique viewers, peaking at a concurrent viewership of 44 million during the finals. Domestic and international events have been broadcast on livestreaming websites such as Twitch, Yo', 'answer_guidance': "Answer in the user's language. Explain clearly how the game is played. Start with the main objective, then explain the players or teams, the controlled character, basic progression and how the game is won. Keep the answer concise and beginner-friendly. Use only source-supported information. Do not mention internal tool names. Mention the Wikipedia source once at the end."}
+2026-07-21 13:35:18 | INFO     | agent | Total input tokens: 11699 | output tokens: 480 | cost estimat: 0.028198
+2026-07-21 13:35:18 | INFO     | agent | Timp de răspuns: 16.052s
+2026-07-21 13:35:23 | INFO     | session_manager | Sesiune salvată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_e15080d3-215e-4bdf-aa61-fe4955d71fc3.json
+2026-07-21 13:35:23 | INFO     | __main__ | 127.0.0.1 - "POST / HTTP/1.1" 303 -
+2026-07-21 13:35:23 | INFO     | __main__ | 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-07-21 13:35:34 | INFO     | __main__ | 127.0.0.1 - "GET /logout HTTP/1.1" 303 -
+2026-07-21 13:35:34 | INFO     | __main__ | 127.0.0.1 - "GET /login HTTP/1.1" 200 -
+2026-07-21 13:39:56 | INFO     | __main__ | Server pornit la http://localhost:8000
+2026-07-21 13:39:58 | INFO     | __main__ | 127.0.0.1 - "GET / HTTP/1.1" 303 -
+2026-07-21 13:39:58 | INFO     | __main__ | 127.0.0.1 - "GET /login HTTP/1.1" 200 -
+2026-07-21 13:40:07 | INFO     | __main__ | Utilizator autentificat: octavia@yahoo.com
+2026-07-21 13:40:07 | INFO     | __main__ | 127.0.0.1 - "POST /login HTTP/1.1" 303 -
+2026-07-21 13:40:07 | INFO     | conversation_context | Tokeni System Prompt: 4684
+2026-07-21 13:40:07 | INFO     | session_manager | Sesiune încărcată: C:\Users\octavia.stefan\Downloads\proiect_game_master\proiect_game_master\lab_5_skel\sessions\session_e15080d3-215e-4bdf-aa61-fe4955d71fc3.json | mesaje de context restaurate: 4 | mesaje vizibile restaurate: 2
+2026-07-21 13:40:07 | INFO     | __main__ | 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-07-21 13:40:18 | INFO     | __main__ | 127.0.0.1 - "GET /logout HTTP/1.1" 303 -
+2026-07-21 13:40:18 | INFO     | __main__ | 127.0.0.1 - "GET /login HTTP/1.1" 200 -

@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "session_id": "08d206b0-8403-4622-9ca6-f9616ba66051",
+  "owner": "octavia@yahoo.com",
+  "title": "buna! cum se fac sarmalele",
+  "created_at": "2026-07-21T09:31:04.142902+00:00",
+  "updated_at": "2026-07-21T10:34:51.966641+00:00",
+  "context_messages": [
+    {
+      "role": "user",
+      "content": "buna! cum se fac sarmalele"
+    },
+    {
+      "role": "assistant",
+      "content": "Îmi pare rău, nu pot oferi rețete reale — rolul meu este să fiu Game Master pentru aventuri interactive. Pot însă:\n\n- Să pornesc o aventură în care personajul tău învață să facă sarmale (totul în joc), sau\n- Să continuăm cu o altă aventură sau activitate.\n\nCe preferi?"
+    }
+  ],
+  "chat_history": [
+    {
+      "role": "user",
+      "content": "buna! cum se fac sarmalele"
+    },
+    {
+      "role": "assistant",
+      "content": "Îmi pare rău, nu pot oferi rețete reale — rolul meu este să fiu Game Master pentru aventuri interactive. Pot însă:\n\n- Să pornesc o aventură în care personajul tău învață să facă sarmale (totul în joc), sau\n- Să continuăm cu o altă aventură sau activitate.\n\nCe preferi?"
+    }
+  ],
+  "metrics": {
+    "input_tokens": 5505,
+    "output_tokens": 92,
+    "compression_count": 0,
+    "last_response_time": 14.802543300000252,
+    "total_response_time": 14.802543300000252,
+    "response_count": 1
+  }
+}

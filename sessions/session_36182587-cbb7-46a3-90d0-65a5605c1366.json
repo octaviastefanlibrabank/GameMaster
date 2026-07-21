@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "session_id": "36182587-cbb7-46a3-90d0-65a5605c1366",
+  "owner": "calin",
+  "title": "cum se joaca counter strike?",
+  "created_at": "2026-07-21T07:35:34.323245+00:00",
+  "updated_at": "2026-07-21T09:16:34.914515+00:00",
+  "context_messages": [
+    {
+      "role": "user",
+      "content": "cum se joaca counter strike?"
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_EVYpXX4X5e0zOQGuLaVVatbk",
+          "type": "function",
+          "function": {
+            "name": "game_guide_lookup",
+            "arguments": "{\"request_type\":\"how_to_play\",\"game_name\":\"Counter-Strike\",\"term\":\"\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_EVYpXX4X5e0zOQGuLaVVatbk",
+      "content": "{\"found\": true, \"game_name\": \"Counter-Strike\", \"request_type\": \"how_to_play\", \"source_title\": \"Counter-Strike\", \"source_url\": \"https://en.wikipedia.org/wiki/Counter-Strike\", \"source_text\": \"Counter-Strike (CS) is a series of multiplayer tactical first-person shooter video games, in which opposing teams attempt to complete various objectives. The series began on Windows in 1999 with the release of the first game, Counter-Strike. It was initially released as a mod for Half-Life that was designed by Minh Le and Jess Cliffe before the rights to the mod's intellectual property were acquired by Valve, the developers of Half-Life, who then turned Counter-Strike into a retail product released in 2000.\\nThe original Counter-Strike was followed by Counter-Strike: Condition Zero, developed by Turtle Rock Studios and released in March 2004. A previous version of Condition Zero that was developed by Ritual Entertainment was released alongside it as Condition Zero: Deleted Scenes. Eight months later, Valve released Counter-Strike: Source, a remake of the original Counter-Strike and the first in the series to run on Valve's then-newly created Source engine. The fourth game in the main series, Counter-Strike: Global Offensive, was released by Valve in 2012 for Windows, OS X, Xbox 360, and PlayStation 3. Hidden Path Entertainment, who worked on Counter-Strike: Source post-release, helped to develop the game alongside Valve. Counter-Strike 2 was announced in March 2023 and publicly released on September 27, 2023, as a replacement for Global Offensive.\\nThere have been several third-party spin-off titles created for Asian markets over the years. These include the Counter-Strike Online series, Counter-Strike Neo, and Counter-Strike Nexon: Studio.\", \"answer_guidance\": \"Answer in the user's language. Explain clearly how the game is played. Start with the main objective, then explain the players or teams, the controlled character, basic progression and how the game is won. Keep the answer concise and beginner-friendly. Use only source-supported information. Do not mention internal tool names. Mention the Wikipedia source once at the end.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "Counter-Strike este o serie de shooter-uri tactice multiplayer în care două echipe opuse își urmăresc obiective diferite; jocul necesită cooperare, poziționare și precizie.\n\n- Obiectiv principal: depinde de modul de joc, dar cele clasice implică ca echipa teroriștilor (T) să plaseze o bombă la unul din siturile desemnate sau să împiedice evacuarea ostaticilor, iar echipa antiteroristă (CT) să dezamorseze bomba, să împiedice plasarea ei sau să salveze ostaticii. Eliminarea completă a echipei adverse câștigă, de asemenea, rundă.\n- Jucători și echipe: match-urile sunt 5 vs 5 în majoritatea modurilor competitive (variază în alte variante). Fiecare jucător controlează un personaj în prima persoană.\n- Personajul controlat: un soldat cu arme de foc, grenadă, cu viață limitată pentru rundă. Jucătorii cumpără arme și echipament la începutul fiecărei runde folosind bani câștigați anterior.\n- Mecanică de bază: runde scurte, orientate pe obiective. Jucătorii respawn doar între runde (nu imediat după moarte). Economie: bani pentru a cumpăra arme/echipament în runde viitoare — performanța (ucideri, câștig de rundă) influențează sumele.\n- Progressie normală: meciurile sunt compuse din multe runde; prima echipă care câștigă numărul necesar de runde (de obicei 16 din 30 în competitiv) câștigă meciul. Schimbări și variante depind de versiunea specifică a jocului.\n- Câștigul unei runde: atinge obiectivul (ex.: detonezi bomba ca T sau dezamorsezi ca CT), sau elimină toți adversarii înainte ca aceștia să își îndeplinească obiectivul.\n\nAceste informații sunt bazate pe prezentarea generală a seriei Counter-Strike (Wikipedia). Sursă: \"Counter-Strike\" — https://en.wikipedia.org/wiki/Counter-Strike\n\nVrei să-ți explic reguli mai detaliate (ex.: economia, cum se folosește pistoletul, poziționarea, sau diferențele între CS:GO și Counter-Strike 2)?"
+    }
+  ],
+  "chat_history": [
+    {
+      "role": "user",
+      "content": "cum se joaca counter strike?"
+    },
+    {
+      "role": "assistant",
+      "content": "Counter-Strike este o serie de shooter-uri tactice multiplayer în care două echipe opuse își urmăresc obiective diferite; jocul necesită cooperare, poziționare și precizie.\n\n- Obiectiv principal: depinde de modul de joc, dar cele clasice implică ca echipa teroriștilor (T) să plaseze o bombă la unul din siturile desemnate sau să împiedice evacuarea ostaticilor, iar echipa antiteroristă (CT) să dezamorseze bomba, să împiedice plasarea ei sau să salveze ostaticii. Eliminarea completă a echipei adverse câștigă, de asemenea, rundă.\n- Jucători și echipe: match-urile sunt 5 vs 5 în majoritatea modurilor competitive (variază în alte variante). Fiecare jucător controlează un personaj în prima persoană.\n- Personajul controlat: un soldat cu arme de foc, grenadă, cu viață limitată pentru rundă. Jucătorii cumpără arme și echipament la începutul fiecărei runde folosind bani câștigați anterior.\n- Mecanică de bază: runde scurte, orientate pe obiective. Jucătorii respawn doar între runde (nu imediat după moarte). Economie: bani pentru a cumpăra arme/echipament în runde viitoare — performanța (ucideri, câștig de rundă) influențează sumele.\n- Progressie normală: meciurile sunt compuse din multe runde; prima echipă care câștigă numărul necesar de runde (de obicei 16 din 30 în competitiv) câștigă meciul. Schimbări și variante depind de versiunea specifică a jocului.\n- Câștigul unei runde: atinge obiectivul (ex.: detonezi bomba ca T sau dezamorsezi ca CT), sau elimină toți adversarii înainte ca aceștia să își îndeplinească obiectivul.\n\nAceste informații sunt bazate pe prezentarea generală a seriei Counter-Strike (Wikipedia). Sursă: \"Counter-Strike\" — https://en.wikipedia.org/wiki/Counter-Strike\n\nVrei să-ți explic reguli mai detaliate (ex.: economia, cum se folosește pistoletul, poziționarea, sau diferențele între CS:GO și Counter-Strike 2)?"
+    }
+  ],
+  "metrics": {
+    "input_tokens": 12087,
+    "output_tokens": 635,
+    "compression_count": 0,
+    "last_response_time": 13.934021399999438,
+    "total_response_time": 13.934021399999438,
+    "response_count": 1
+  }
+}

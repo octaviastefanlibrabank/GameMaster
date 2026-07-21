@@ -11,13 +11,16 @@ logger = logging.getLogger(__name__)
 # before the first message is received.
 DEFAULT_CONVERSATION_TITLE = "Conversație nouă"
 
-# File that stores the active conversation's ID.
-ACTIVE_SESSION_FILENAME = "active_session.json"
+# Filename template for a user's active conversation pointer.
+# Each owner (currently: each login email, see web_app.py)
+# gets its own file, since each person now has their own set
+# of conversations.
+ACTIVE_SESSION_FILENAME_TEMPLATE = "active_session_{owner}.json"
 
 
 class SessionManager:
     """
-    Saves and loads a single conversation.
+    Saves and loads a single conversation, owned by a single user.
 
     Each conversation has its own file, created automatically at:
     sessions/session_<id>.json
@@ -25,7 +28,8 @@ class SessionManager:
 
     def __init__(
         self,
-        session_id=None
+        session_id=None,
+        owner=None
     ):
         self.sessions_directory = (
             Path(__file__).parent
@@ -44,6 +48,12 @@ class SessionManager:
             session_id = self.generate_session_id()
 
         self.session_id = session_id.strip()
+
+        # The identifier (currently: login email, see
+        # web_app.py) this conversation belongs to. May be
+        # overwritten by load_session() if the file on disk
+        # already records a (possibly different) owner.
+        self.owner = owner
 
         self.session_path = (
             self.sessions_directory
@@ -85,12 +95,16 @@ class SessionManager:
         return directory
 
     @classmethod
-    def list_sessions(cls):
+    def list_sessions(cls, owner=None):
         """
         Returns the metadata of all saved conversations
         (id, title, creation date, last modified date,
         message count), sorted descending by
         last modified date.
+
+        If owner is given, only that user's own conversations
+        are returned - this is what keeps one person's sidebar
+        from showing another person's conversations.
         """
 
         directory = cls.sessions_directory_path()
@@ -112,6 +126,12 @@ class SessionManager:
                 continue
 
             if not isinstance(session_data, dict):
+                continue
+
+            if (
+                owner is not None
+                and session_data.get("owner") != owner
+            ):
                 continue
 
             session_id = session_data.get(
@@ -168,13 +188,57 @@ class SessionManager:
         return sessions
 
     @classmethod
-    def delete_session(cls, session_id):
+    def get_session_owner(cls, session_id):
         """
-        Deletes a conversation's file from disk.
+        Returns the identifier (currently: login email)
+        recorded as the owner of a conversation, or None if
+        the file is missing, invalid, or was saved before
+        conversations had an owner.
+        """
+
+        if (
+            not isinstance(session_id, str)
+            or not session_id.strip()
+        ):
+            return None
+
+        session_path = (
+            cls.sessions_directory_path()
+            / f"session_{session_id.strip()}.json"
+        )
+
+        if not session_path.exists():
+            return None
+
+        try:
+            session_data = json.loads(
+                session_path.read_text(
+                    encoding="utf-8"
+                )
+            )
+
+        except (
+            OSError,
+            json.JSONDecodeError
+        ):
+            return None
+
+        if not isinstance(session_data, dict):
+            return None
+
+        return session_data.get("owner")
+
+    @classmethod
+    def delete_session(cls, session_id, owner):
+        """
+        Deletes a conversation's file from disk, but only if
+        it is owned by the given user - this stops one person
+        from deleting another person's conversation by guessing
+        or reusing a session_id.
 
         Returns True if the file was deleted,
-        False if it did not exist or could not
-        be deleted.
+        False if it did not exist, did not belong
+        to owner, or could not be deleted.
         """
 
         if (
@@ -183,9 +247,14 @@ class SessionManager:
         ):
             return False
 
+        session_id = session_id.strip()
+
+        if cls.get_session_owner(session_id) != owner:
+            return False
+
         session_path = (
             cls.sessions_directory_path()
-            / f"session_{session_id.strip()}.json"
+            / f"session_{session_id}.json"
         )
 
         if not session_path.exists():
@@ -205,16 +274,41 @@ class SessionManager:
 
             return False
 
-    @classmethod
-    def get_active_session_id(cls):
+    @staticmethod
+    def _safe_owner_fragment(owner):
         """
-        Reads the active conversation's ID from
-        sessions/active_session.json.
+        Turns an owner identifier (e.g. an email address) into
+        a string that is safe to use inside a file name, keeping
+        only letters, digits and underscores.
+        """
+
+        if (
+            not isinstance(owner, str)
+            or not owner.strip()
+        ):
+            return "necunoscut"
+
+        safe_fragment = "".join(
+            character
+            if character.isalnum()
+            else "_"
+            for character in owner.strip()
+        ).strip("_")
+
+        return safe_fragment or "necunoscut"
+
+    @classmethod
+    def get_active_session_id(cls, owner):
+        """
+        Reads this user's active conversation ID from
+        sessions/active_session_<owner>.json.
         """
 
         active_path = (
             cls.sessions_directory_path()
-            / ACTIVE_SESSION_FILENAME
+            / ACTIVE_SESSION_FILENAME_TEMPLATE.format(
+                owner=cls._safe_owner_fragment(owner)
+            )
         )
 
         if not active_path.exists():
@@ -249,15 +343,17 @@ class SessionManager:
         return session_id.strip()
 
     @classmethod
-    def set_active_session_id(cls, session_id):
+    def set_active_session_id(cls, session_id, owner):
         """
-        Saves the active conversation's ID to
-        sessions/active_session.json.
+        Saves this user's active conversation ID to
+        sessions/active_session_<owner>.json.
         """
 
         active_path = (
             cls.sessions_directory_path()
-            / ACTIVE_SESSION_FILENAME
+            / ACTIVE_SESSION_FILENAME_TEMPLATE.format(
+                owner=cls._safe_owner_fragment(owner)
+            )
         )
 
         try:
@@ -504,6 +600,10 @@ class SessionManager:
                 self.session_id
             ),
 
+            "owner": (
+                self.owner
+            ),
+
             "title": (
                 self.title
             ),
@@ -692,6 +792,13 @@ class SessionManager:
 
         self.created_at = session_data.get(
             "created_at"
+        )
+
+        # Keep whatever owner is already recorded on disk,
+        # in case it differs from what was passed to __init__.
+        self.owner = session_data.get(
+            "owner",
+            self.owner
         )
 
         saved_messages = (

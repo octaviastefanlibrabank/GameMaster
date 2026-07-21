@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "session_id": "9f2bb87d-c88a-4268-9ea5-fc8c995592bc",
+  "owner": "calin",
+  "title": "buna, vreau sa joc metin",
+  "created_at": "2026-07-21T09:16:34.930517+00:00",
+  "updated_at": "2026-07-21T09:17:19.023411+00:00",
+  "context_messages": [
+    {
+      "role": "user",
+      "content": "buna, vreau sa joc metin"
+    },
+    {
+      "role": "assistant",
+      "content": "Salut! Vrei să joci Metin2 (jocul real) sau să începem o aventură narativă inspirată de lumea Metin aici, în chat?\n\nDacă vrei aventura narativă, spune-mi:\n- Ce clasă/personaj preferi (războinic, ninja, şaman, lucifer/assassin etc. sau o descriere scurtă).\n- Ce ton preferi (serios, aventuros, întunecat, amuzant).\n\nSpune ce alegi și pornim."
+    }
+  ],
+  "chat_history": [
+    {
+      "role": "user",
+      "content": "buna, vreau sa joc metin"
+    },
+    {
+      "role": "assistant",
+      "content": "Salut! Vrei să joci Metin2 (jocul real) sau să începem o aventură narativă inspirată de lumea Metin aici, în chat?\n\nDacă vrei aventura narativă, spune-mi:\n- Ce clasă/personaj preferi (războinic, ninja, şaman, lucifer/assassin etc. sau o descriere scurtă).\n- Ce ton preferi (serios, aventuros, întunecat, amuzant).\n\nSpune ce alegi și pornim."
+    }
+  ],
+  "metrics": {
+    "input_tokens": 5737,
+    "output_tokens": 126,
+    "compression_count": 0,
+    "last_response_time": 18.836421199999677,
+    "total_response_time": 18.836421199999677,
+    "response_count": 1
+  }
+}
