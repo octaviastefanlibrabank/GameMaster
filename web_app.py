@@ -1675,9 +1675,11 @@ PAGE_TEMPLATE = Template(
                 color: var(--success);
             }
 
-            .chat-area {
+            .chat-area-wrapper {
                 position: relative;
+            }
 
+            .chat-area {
                 height: min(58vh, 590px);
                 min-height: 390px;
 
@@ -2369,11 +2371,15 @@ PAGE_TEMPLATE = Template(
                     </div>
                 </div>
 
-                <section
-                    id="chat-area"
-                    class="chat-area"
-                    aria-live="polite"
-                >
+                <div class="chat-area-wrapper">
+                    <section
+                        id="chat-area"
+                        class="chat-area"
+                        aria-live="polite"
+                    >
+                        $messages_html
+                    </section>
+
                     <div
                         id="loading-overlay"
                         class="loading-overlay"
@@ -2390,9 +2396,7 @@ PAGE_TEMPLATE = Template(
                             Game Master analizează întrebarea...
                         </p>
                     </div>
-
-                    $messages_html
-                </section>
+                </div>
 
                 <section class="composer-section">
                     <form
