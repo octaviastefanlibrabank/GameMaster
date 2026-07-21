@@ -10,7 +10,7 @@ AZURE_ENDPOINT = "https://ai-academy-foundry.services.ai.azure.com/openai/v1"
 # AZURE_ENDPOINT = "http://localhost:9999/v1"
 
 # this key will be moved to a secure location in the future, but for now it's here for convenience
-API_KEY = "1EYKyhlasi2lwmNG3QMeRhQbw9F04JRayuhEe2ve355nh9tWq2bIJQQJ99CFAC5T7U2XJ3w3AAAAACOG7vlM"
+
 
 MODEL_ENDPOINT = (
     "http://localhost:11434/api/chat"
