@@ -36,12 +36,17 @@ class LLMClient:
             base_url=AZURE_ENDPOINT,
             api_key=API_KEY,
 
-            # Don't wait indefinitely for a response
-            timeout=30.0,
+            # Don't wait indefinitely for a response.
+            # Long conversations mean bigger requests, which
+            # take noticeably longer to answer, so 30s was
+            # cutting some of them off right around the limit.
+            timeout=60.0,
 
-            # The SDK retries once more if a
-            # temporary error occurs
-            max_retries=1
+            # The SDK retries a couple more times if a
+            # temporary error occurs (e.g. a dropped
+            # connection), before it reaches the app as a
+            # user-facing "AI unavailable" error.
+            max_retries=3
         )
 
     def _tool_to_dict(self, tool: Tool):
